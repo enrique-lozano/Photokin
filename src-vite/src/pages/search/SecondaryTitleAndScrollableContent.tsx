@@ -90,7 +90,6 @@ export function SecondaryTitleAndScrollableContent({
   const hasFilters = Array.isArray(filters) ? filters.length > 0 : Boolean(filters);
   const compactMeta = compactSubtitle ?? subtitle;
   const showQuickFilters = useSettingsStore((state) => state.showQuickFilters);
-  const setShowQuickFilters = useSettingsStore((state) => state.setShowQuickFilters);
   const showToolbar = useSettingsStore((state) => state.showSecondaryToolbar);
   const activeQuickFilters = useAppStore((state) => state.quickFilterActiveCount);
 
@@ -101,18 +100,11 @@ export function SecondaryTitleAndScrollableContent({
     const showFiltersRow = hasFilters && (showQuickFilters || activeQuickFilters > 0);
     resolvedSubHeader = (
       <div className="secondary-headers">
-        <SecondaryToolbar
-          hasQuickFilters={hasFilters}
-          scopeControls={scopeControls}
-          gridControls={galleryLayout === true}
-        />
+        <SecondaryToolbar hasQuickFilters={hasFilters} gridControls={galleryLayout === true} />
         {hasFilters && (
           <div className={clsx('secondary-row', showFiltersRow && 'is-open')} inert={!showFiltersRow}>
             <div className="secondary-row__inner">
-              <ContentSubHeader
-                filters={filters}
-                onHide={showQuickFilters ? () => setShowQuickFilters(false) : undefined}
-              />
+              <ContentSubHeader filters={filters} />
             </div>
           </div>
         )}
@@ -120,8 +112,8 @@ export function SecondaryTitleAndScrollableContent({
     );
     subHeaderHeight =
       (showToolbar ? TOOLBAR_HEIGHT : TOOLBAR_HANDLE_HEIGHT) + (showFiltersRow ? ROW_HEIGHT : 0);
-  } else if (hasFilters || scopeControls) {
-    resolvedSubHeader = <ContentSubHeader filters={filters} actions={scopeControls} />;
+  } else if (hasFilters) {
+    resolvedSubHeader = <ContentSubHeader filters={filters} />;
   }
 
   // Slim variant of the hero that pins once the full hero scrolls away, so the
@@ -150,7 +142,15 @@ export function SecondaryTitleAndScrollableContent({
           roundCover={roundCover}
           eyebrow={<HeroBreadcrumb title={breadcrumbTitle} />}
           title={heroTitle}
-          meta={subtitle}
+          meta={
+            subtitle || scopeControls ? (
+              <>
+                {subtitle}
+                {subtitle && scopeControls && <span aria-hidden="true">·</span>}
+                {scopeControls}
+              </>
+            ) : undefined
+          }
           actions={actions}
         />
       }

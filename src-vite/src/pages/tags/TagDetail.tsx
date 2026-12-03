@@ -12,7 +12,7 @@ import { EntityOverflowMenu, HeaderActionsBar } from '@/components/entity-action
 import { AssetsService } from '@/db/api/services/assets.service';
 import { useLiveQuery } from '@/db/connection/useLiveQuery';
 import { FilterCriteria } from '@/common/query/filters/FilterCriteria';
-import { IconArrowLeft, IconHierarchy, IconTag } from '@tabler/icons-react';
+import { IconArrowLeft, IconTag } from '@tabler/icons-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AppRoutes, tagDetailPath } from '@/router';
@@ -203,12 +203,7 @@ export function TagDetail() {
       }
       scopeControls={
         descendantTags.length > 0 ? (
-          <HeroToggle
-            label="Include subtags"
-            checked={includeSubtags}
-            onCheckedChange={setIncludeSubtags}
-            icon={<IconHierarchy size={15} />}
-          />
+          <HeroToggle label="Include subtags" checked={includeSubtags} onCheckedChange={setIncludeSubtags} />
         ) : undefined
       }
       galleryLayout

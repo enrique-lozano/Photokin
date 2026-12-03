@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Mock: toolbar, chips y alcance</title>
+<style>
+  :root { --p:#7c3aed; --pl:#ede9fe; --b:#e5e7eb; --t:#1f2937; --m:#6b7280; }
+  * { box-sizing:border-box }
+  body { font:14px system-ui,sans-serif; color:var(--t); background:#f3f4f6; margin:0; padding:32px }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--m); margin:28px 0 8px }
+  .note { color:var(--m); font-size:13px; margin:6px 0 0; max-width:760px }
+  .frame { background:#fff; border:1px solid var(--b); border-radius:12px; max-width:980px; padding:16px 20px; margin-bottom:6px }
+  .tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; display:inline-block; margin-bottom:10px }
+  .bad { background:#fee2e2; color:#b91c1c } .good { background:#dcfce7; color:#15803d }
+  .head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px }
+  .head h3 { margin:0; font-size:20px } .sub { color:var(--m); font-size:13px; display:flex; gap:10px; align-items:center; margin-top:4px }
+  .icon { width:44px; height:44px; background:var(--p); border-radius:10px; display:inline-block; margin-right:12px; vertical-align:middle }
+  .hl { display:flex; align-items:center }
+  .row { display:flex; align-items:center; gap:8px; padding:8px 0 }
+  .row + .row { border-top:1px solid var(--b) }
+  .btn { border:1px solid var(--b); border-radius:8px; height:32px; padding:0 10px; display:inline-flex; gap:6px; align-items:center; background:#fff }
+  .btn.ghost { border-color:transparent }
+  .btn.dis { opacity:.45 }
+  .chip { border:1px solid var(--b); border-radius:999px; padding:5px 12px; font-size:13px }
+  .chip.sel { background:var(--pl); border-color:#c4b5fd; color:var(--p); font-weight:600 }
+  .spacer { flex:1 }
+  .solid { background:var(--p); color:#fff; border-radius:7px; height:30px; padding:0 9px; display:inline-flex; align-items:center; gap:6px; border:1px solid rgba(124,58,237,.4) }
+  .sw { display:inline-flex; align-items:center; gap:6px; cursor:pointer; user-select:none; color:var(--t) }
+  .sw i { width:28px; height:16px; border-radius:99px; background:#d1d5db; position:relative; transition:.15s }
+  .sw i::after { content:''; position:absolute; top:2px; left:2px; width:12px; height:12px; border-radius:50%; background:#fff; transition:.15s }
+  .sw.on i { background:var(--p) } .sw.on i::after { left:14px }
+  .dot { color:#d1d5db }
+  .arrow { color:var(--m) }
+  .hint { position:relative; display:inline-block } .hint::after { content:attr(data-tip); position:absolute; top:36px; right:0; background:#111827; color:#fff; font-size:12px; padding:5px 8px; border-radius:6px; white-space:nowrap; display:none }
+  .hint:hover::after { display:block }
+</style>
+
+<h1 style="margin:0">Toolbar, chips y alcance</h1>
+<p class="note">Vista de álbum con subálbumes. Pasa el ratón por el embudo y haz clic en el switch de la propuesta.</p>
+
+<h2>Ahora</h2>
+<div class="frame"><span class="tag bad">Actual</span>
+  <div class="head"><div class="hl"><span class="icon"></span><div><h3>Viaje Japón</h3><div class="sub">dic 2019 – ene 2020</div></div></div><span class="btn">⋯</span></div>
+  <div class="row"><span class="btn">▣ ▤ ◫</span><span class="btn dis">⏷ 1</span><span class="solid">⑂ Include sub-albums</span><span class="spacer"></span><span class="btn">⇅ Day · Date ↓ ⌄</span><span class="btn">▣ ⌄</span><span>– ━━○━ +</span><span class="btn ghost">⌃</span></div>
+  <div class="row"><span class="chip sel">No people · 174</span><span class="chip">Untagged · 124</span><span class="chip">This year · 51</span><span class="spacer"></span><span class="btn ghost">⌃</span></div>
+  <p class="note">① Dos ⌃ apilados. ② Toggle de otra forma/color y en la barra de vista. ③ Sin chips, el embudo desaparece y el toggle salta a la izquierda.</p>
+</div>
+
+<h2>Propuesta</h2>
+<div class="frame"><span class="tag good">Propuesta</span>
+  <div class="head"><div class="hl"><span class="icon"></span><div><h3>Viaje Japón</h3>
+    <div class="sub">dic 2019 – ene 2020 <span class="dot">·</span>
+      <label class="sw" id="sw"><i></i> Incluir subálbumes</label></div></div></div><span class="btn">⋯</span></div>
+  <div class="row"><span class="btn">▣ ▤ ◫</span>
+    <span class="hint" data-tip="Ocultar filtros rápidos"><span class="btn" id="fun">⏷ 1</span></span>
+    <span class="spacer"></span><span class="btn">⇅ Day · Date ↓</span><span class="btn">▣ ⌄</span><span>– ━━○━ +</span><span class="btn ghost">⌃</span></div>
+  <div class="row" id="chips"><span class="chip sel">No people · 174</span><span class="chip">Untagged · 124</span><span class="chip">This year · 51</span></div>
+  <p class="note">① Un solo ⌃ (toolbar); los chips se ocultan con el embudo. ② “Incluir subálbumes” como switch junto al subtítulo, solo si hay hijos. ③ El embudo no desaparece: se deshabilita mientras no haya chips.</p>
+  <p class="note"><label><input type="checkbox" id="nochips"> Simular “sin chips / cargando”</label> → el embudo se atenúa pero no mueve nada.</p>
+</div>
+
+<script>
+  document.getElementById('sw').onclick=e=>e.currentTarget.classList.toggle('on');
+  const fun=document.getElementById('fun'),chips=document.getElementById('chips');
+  document.getElementById('nochips').onchange=e=>{fun.classList.toggle('dis',e.target.checked);chips.style.visibility=e.target.checked?'hidden':''};
+</script>

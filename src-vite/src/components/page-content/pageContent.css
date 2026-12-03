@@ -382,67 +382,6 @@
   display: none;
 }
 
-.content-subheader__actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-/* ───── Hero toggle (labelled switch) ───── */
-.hero-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 9px;
-  border-radius: 7px;
-  border: 1px solid hsl(var(--border));
-  background: transparent;
-  @apply text-foreground;
-  @apply text-sm;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-}
-
-.hero-toggle:hover {
-  background: hsl(var(--accent));
-}
-
-.hero-toggle--active {
-  border-color: hsl(var(--primary) / 0.4);
-  background: hsl(var(--primary));
-  @apply text-primary-foreground;
-}
-
-.hero-toggle--active:hover {
-  background: hsl(var(--primary) / 0.9);
-}
-
-.hero-toggle--active .hero-toggle__icon {
-  color: inherit;
-}
-
-@container (max-width: 1100px) {
-  .hero-toggle__label {
-    display: none;
-  }
-
-  .hero-toggle {
-    width: 30px;
-    padding: 0;
-    justify-content: center;
-  }
-}
-
-.hero-toggle__icon {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  @apply text-muted-foreground;
-}
-
 /* ───── Filter chip ───── */
 .filter-chip {
   display: inline-flex;

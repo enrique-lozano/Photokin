@@ -5,7 +5,7 @@ import { useAppStore } from '@/stores/appState';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { IconChevronUp, IconFilter, IconMinus, IconPlus } from '@tabler/icons-react';
 import clsx from 'clsx';
-import { useLayoutEffect, type ReactNode } from 'react';
+import { useLayoutEffect } from 'react';
 import { GalleryLayoutControl } from './GalleryLayoutControl';
 import { GroupSortControl } from './GroupSortControl';
 import { LensSwitcher } from './LensSwitcher';
@@ -13,8 +13,6 @@ import { LensSwitcher } from './LensSwitcher';
 interface SecondaryToolbarProps {
   /** The page has quick filters, so the toolbar offers their show/hide chip. */
   hasQuickFilters: boolean;
-  /** Page-specific scope toggles (e.g. "Include subtags"), shown after the quick-filters chip. */
-  scopeControls?: ReactNode;
   /** The view has no photo grid (a person's Faces): only size and select apply. */
   gridControls: boolean;
 }
@@ -24,7 +22,7 @@ interface SecondaryToolbarProps {
  * thumbnail size and select. It folds into a thin handle (persisted) and sizes
  * its labels from its own width, not the window's.
  */
-export function SecondaryToolbar({ hasQuickFilters, scopeControls, gridControls }: SecondaryToolbarProps) {
+export function SecondaryToolbar({ hasQuickFilters, gridControls }: SecondaryToolbarProps) {
   const expanded = useSettingsStore((state) => state.showSecondaryToolbar);
   const setExpanded = useSettingsStore((state) => state.setShowSecondaryToolbar);
   const showQuickFilters = useSettingsStore((state) => state.showQuickFilters);
@@ -69,8 +67,6 @@ export function SecondaryToolbar({ hasQuickFilters, scopeControls, gridControls 
             {activeCount > 0 && <span className="secondary-toolbar__badge">{activeCount}</span>}
           </Button>
         )}
-
-        {scopeControls}
 
         <span className="flex-1" />
 

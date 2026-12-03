@@ -24,7 +24,6 @@ import {
   IconFolderBolt,
   IconFolderFilled,
   IconHeart,
-  IconHierarchy,
   IconPhoto,
   IconPlus,
   IconRestore,
@@ -631,7 +630,6 @@ export function AlbumsPage() {
                   label="Include sub-albums"
                   checked={selectChildMode}
                   onCheckedChange={setSelectChildMode}
-                  icon={<IconHierarchy size={15} />}
                 />
               ) : undefined
             }
