@@ -1,31 +1,7 @@
 import { platform } from '@tauri-apps/plugin-os';
 import { cn } from '@/lib/utils';
 import { useIsWindowMaximized, useWindowControls } from '@/system/useWindowControls';
-import { IconMinus, IconSquare, IconX } from '@tabler/icons-react';
-
-/**
- * The Windows "restore down" glyph (two overlapping squares). Tabler has no
- * equivalent, so it is drawn here with the same stroke style as its icons.
- */
-function IconRestoreWindow() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={14}
-      height={14}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M7 10h10v10H7z" />
-      <path d="M10 7V4h10v10h-3" />
-    </svg>
-  );
-}
+import { IconMinus, IconSquare, IconSquares, IconX } from '@tabler/icons-react';
 
 /**
  * The minimize / maximize / close cluster for the app's custom window chrome.
@@ -54,7 +30,7 @@ function _CustomWindowControls({ className }: { className?: string }) {
         aria-label={isMaximized ? 'Restore window' : 'Maximize window'}
         onClick={toggleMaximize}
       >
-        {isMaximized ? <IconRestoreWindow /> : <IconSquare size={14} />}
+        {isMaximized ? <IconSquares size={14} /> : <IconSquare size={14} />}
       </button>
 
       <button
