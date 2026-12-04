@@ -1,9 +1,8 @@
 import { emit } from '@tauri-apps/api/event';
 import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
-import { LogicalPosition } from '@tauri-apps/api/window';
-import { platform } from '@tauri-apps/plugin-os';
 import { useSettingsStore } from '../stores/settingsStore';
 import { normalizeScale } from './theme';
+import { customWindowChrome } from './windowChrome';
 
 export const SETTINGS_BASE_WIDTH = 800;
 export const SETTINGS_BASE_HEIGHT = 600;
@@ -26,7 +25,6 @@ export async function openSettingsWindow(tabIndex?: number): Promise<void> {
     const scale = normalizeScale(useSettingsStore.getState().scale);
     const width = Math.round(SETTINGS_BASE_WIDTH * scale);
     const height = Math.round(SETTINGS_BASE_HEIGHT * scale);
-    const isMac = platform() === 'macos';
 
     const newSettingsWindow = new WebviewWindow('settings', {
       url: '/settings',
@@ -39,13 +37,7 @@ export async function openSettingsWindow(tabIndex?: number): Promise<void> {
       maximizable: false,
       visible: true,
       transparent: false,
-      decorations: isMac,
-      ...(isMac && {
-        titleBarStyle: 'overlay',
-        hiddenTitle: true,
-        minimizable: false,
-        trafficLightPosition: new LogicalPosition(10, 20),
-      }),
+      ...customWindowChrome({ minimizable: false }),
     });
 
     newSettingsWindow.once('tauri://created', () => {

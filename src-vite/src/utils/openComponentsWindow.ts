@@ -1,7 +1,6 @@
 import { toast } from '@/components/ui/toast';
 import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
-import { LogicalPosition } from '@tauri-apps/api/window';
-import { platform } from '@tauri-apps/plugin-os';
+import { customWindowChrome } from './windowChrome';
 
 export async function openComponentsWindow(): Promise<void> {
   try {
@@ -13,7 +12,6 @@ export async function openComponentsWindow(): Promise<void> {
       return;
     }
 
-    const isMac = platform() === 'macos';
     const components = new WebviewWindow('components', {
       url: '/components',
       title: 'Components - Photokin',
@@ -24,12 +22,7 @@ export async function openComponentsWindow(): Promise<void> {
       resizable: true,
       maximizable: false,
       center: true,
-      decorations: isMac,
-      ...(isMac && {
-        titleBarStyle: 'overlay',
-        hiddenTitle: true,
-        trafficLightPosition: new LogicalPosition(10, 19),
-      }),
+      ...customWindowChrome(),
     });
     void components.once('tauri://error', () => toast.error('The component gallery could not be opened.'));
   } catch (error) {

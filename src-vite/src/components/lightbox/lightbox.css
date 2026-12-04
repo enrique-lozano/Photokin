@@ -131,7 +131,7 @@
 
 /* Clear the macOS traffic lights. */
 [data-platform='macos'] .lightbox-topbar__lead {
-  padding-left: 76px;
+  padding-left: var(--traffic-light-inset);
 }
 
 .lightbox-topbar__titles {

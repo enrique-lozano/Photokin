@@ -1,7 +1,6 @@
 import { toast } from '@/components/ui/toast';
 import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
-import { LogicalPosition } from '@tauri-apps/api/window';
-import { platform } from '@tauri-apps/plugin-os';
+import { customWindowChrome } from './windowChrome';
 
 export async function openEditorWindow(assetId: string): Promise<void> {
   try {
@@ -13,7 +12,6 @@ export async function openEditorWindow(assetId: string): Promise<void> {
       toast.info('Finish or close the current edit before opening another photo.');
       return;
     }
-    const isMac = platform() === 'macos';
     const editor = new WebviewWindow('editor', {
       url: `/editor?assetId=${encodeURIComponent(assetId)}`,
       title: 'Edit photo - Photokin',
@@ -23,12 +21,7 @@ export async function openEditorWindow(assetId: string): Promise<void> {
       minHeight: 560,
       resizable: true,
       center: true,
-      decorations: isMac,
-      ...(isMac && {
-        titleBarStyle: 'overlay',
-        hiddenTitle: true,
-        trafficLightPosition: new LogicalPosition(10, 19),
-      }),
+      ...customWindowChrome(),
     });
     void editor.once('tauri://error', () => toast.error('The photo editor could not be opened.'));
   } catch (error) {

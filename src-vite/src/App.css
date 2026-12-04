@@ -121,6 +121,8 @@
 @layer utilities {
   :root {
     --toolbar-height: 44px;
+    /* Left clearance for the macOS traffic lights; see utils/windowChrome.ts. */
+    --traffic-light-inset: 76px;
     --sidebar-width: 72px;
     --footer-height: 32px;
     --secondary-navbar-radius: 6px;
