@@ -1,7 +1,5 @@
 import { IconComponents, IconGrid3x3, IconSquare } from '@tabler/icons-react';
 import { getConditions } from '../../common/searchQueryUtils';
-import { AssetsService } from '../../db/api/services/assets.service';
-import { useLiveQuery } from '../../db/connection/useLiveQuery';
 import { useAppStore } from '../../stores/appState';
 import { formatBytes } from '../../utils/numberFormatter';
 import { openComponentsWindow } from '../../utils/openComponentsWindow';
@@ -27,15 +25,11 @@ export function OutletFooter() {
 
   const isFiltered = getConditions(searchQuery).length > 0;
 
-  // Unfiltered library total, used to render "X of Y" while filters are active.
-  const { data: libraryTotal } = useLiveQuery(async () => {
-    const sections = await AssetsService.getFileCountByMonth({});
-    return sections.reduce((acc, section) => acc + section.totalImages, 0);
-  }, ['assets']);
+  // The page's own total before library filters, rendered as "X of Y".
+  const scopeTotal = useAppStore((state) => state.displayedScopeTotal);
 
-  const photosLabel = displayedElementsCount === 1 ? 'photo' : 'photos';
-  const total = libraryTotal ?? null;
-  const showOfTotal = isFiltered && total !== null && total > displayedElementsCount;
+  const itemsLabel = displayedElementsCount === 1 ? 'item' : 'items';
+  const showOfTotal = scopeTotal !== null && scopeTotal > displayedElementsCount;
 
   const status = pageChrome?.status;
   // A page's own slider (e.g. Duplicates columns) wins; otherwise thumbnail zoom
@@ -70,8 +64,8 @@ export function OutletFooter() {
         <span className="footer-count__num text-foreground font-semibold">
           {displayedElementsCount.toLocaleString()}
         </span>
-        {showOfTotal && <span className="text-muted-foreground"> of {total.toLocaleString()}</span>}{' '}
-        {photosLabel}
+        {showOfTotal && <span className="text-muted-foreground"> of {scopeTotal.toLocaleString()}</span>}{' '}
+        {itemsLabel}
         <span className="text-muted-foreground">·</span>
         <span>{formatBytes(displayedElementsSizeBytes)}</span>
       </span>

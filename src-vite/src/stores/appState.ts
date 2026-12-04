@@ -115,6 +115,9 @@ interface AppGlobalState {
   setDisplayedElementsCount: (count: number) => void;
   displayedElementsSizeBytes: number;
   setDisplayedElementsSizeBytes: (sizeInBytes: number) => void;
+  /** Item count of the page's scope before library filters; `null` when no filter applies. */
+  displayedScopeTotal: number | null;
+  setDisplayedScopeTotal: (count: number | null) => void;
   selectedImages: AssetInClient[];
   setSelectedImages: (files: AssetInClient[]) => void;
   comparisonPair: [AssetInClient, AssetInClient] | null;
@@ -197,6 +200,9 @@ export const useAppStore = create<AppGlobalState>()((set) => ({
 
       return { displayedElementsSizeBytes: sizeInBytes };
     }),
+  displayedScopeTotal: null,
+  setDisplayedScopeTotal: (count) =>
+    set((state) => (state.displayedScopeTotal === count ? state : { displayedScopeTotal: count })),
   selectedImages: [],
   setSelectedImages: (newSelectedFiles) => set(() => ({ selectedImages: newSelectedFiles })),
   comparisonPair: null,

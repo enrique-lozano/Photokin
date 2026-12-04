@@ -415,7 +415,7 @@ export function SelectionBar() {
         {pillState === 'amber' && (
           <span
             className="selection-pill__hidden"
-            title={`${hiddenCount} of the ${basketCount} selected photos are hidden by the current filters`}
+            title={`${hiddenCount} of the ${basketCount} selected items are hidden by the current filters`}
           >
             <IconAlertTriangle size={14} />
             <span className="selection-pill__hidden-label">
@@ -424,7 +424,7 @@ export function SelectionBar() {
             <button
               type="button"
               className="selection-pill__hidden-remove"
-              aria-label={`Remove the ${hiddenCount} hidden photos from the selection`}
+              aria-label={`Remove the ${hiddenCount} hidden items from the selection`}
               onClick={handleDeselectHidden}
             >
               <IconX size={11} />

@@ -21,8 +21,8 @@ import { IconTagOff } from '@tabler/icons-react';
 import { useEffect } from 'react';
 import { useRemoveAllTagsDialog } from './removeAllTagsDialogStore';
 
-function _photosLabel(count: number): string {
-  return `${count} ${count === 1 ? 'photo' : 'photos'}`;
+function _itemsLabel(count: number): string {
+  return `${count} ${count === 1 ? 'item' : 'items'}`;
 }
 
 function _tagsLabel(count: number): string {
@@ -105,7 +105,7 @@ export function RemoveAllTagsDialog() {
 
     await bulkAction.run({
       label: 'Removing tags',
-      summary: (outcome) => `Removed all tags from ${_photosLabel(outcome.total)}`,
+      summary: (outcome) => `Removed all tags from ${_itemsLabel(outcome.total)}`,
       action: (onFileProgress) => _run(snapshotAssets, snapshotTagIds, onFileProgress),
     });
   };
@@ -124,8 +124,8 @@ export function RemoveAllTagsDialog() {
               : bulkAction.phase.kind === 'result'
                 ? 'Review what was updated and any files that could not be written.'
                 : tagCount === 0
-                  ? `${assets.length === 1 ? 'This photo has' : 'These photos have'} no tags to remove.`
-                  : `Remove ${_tagsLabel(tagCount)} from ${_photosLabel(assets.length)}.`}
+                  ? `${assets.length === 1 ? 'This item has' : 'These items have'} no tags to remove.`
+                  : `Remove ${_tagsLabel(tagCount)} from ${_itemsLabel(assets.length)}.`}
           </DialogDescription>
         </DialogHeader>
 

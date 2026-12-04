@@ -64,7 +64,7 @@ export interface SelectionActionsApi {
 }
 
 function _photosLabel(count: number): string {
-  return `${count} ${count === 1 ? 'photo' : 'photos'}`;
+  return `${count} ${count === 1 ? 'item' : 'items'}`;
 }
 
 function _photosOnly(assets: AssetInClient[]): AssetInClient[] {

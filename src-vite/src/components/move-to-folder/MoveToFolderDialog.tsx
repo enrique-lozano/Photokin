@@ -108,8 +108,8 @@ function firstSelectedId(entries: TreeEntryEl[] | null): string | null {
   return null;
 }
 
-function photosLabel(count: number): string {
-  return `${count} ${count === 1 ? 'photo' : 'photos'}`;
+function itemsLabel(count: number): string {
+  return `${count} ${count === 1 ? 'item' : 'items'}`;
 }
 
 function MoveToFolderContent({
@@ -149,7 +149,7 @@ function MoveToFolderContent({
     const destinationSnapshot = destination;
     await bulkAction.run({
       label: 'Moving photos',
-      summary: (outcome) => `Moved ${photosLabel(outcome.total)} to “${destinationSnapshot.name}”`,
+      summary: (outcome) => `Moved ${itemsLabel(outcome.total)} to “${destinationSnapshot.name}”`,
       action: async (onProgress): Promise<BulkOutcome> => {
         const result = await moveAssetsToAlbum(
           assets.map((asset) => ({
@@ -246,7 +246,7 @@ function MoveToFolderContent({
               onClick={() => void handleMove()}
               disabled={!destination || movableCount === 0 || isMoving}
             >
-              Move {photosLabel(movableCount || assets.length)}
+              Move {itemsLabel(movableCount || assets.length)}
             </Button>
           </>
         )}
@@ -287,7 +287,7 @@ export function MoveToFolderDialog() {
               ? 'Moving files on disk and updating the library.'
               : phase === 'result'
                 ? 'Review which files moved, were skipped, or failed.'
-                : `Move ${photosLabel(rendered.length)} into a folder in your library. The files are moved on disk.`}
+                : `Move ${itemsLabel(rendered.length)} into a folder in your library. The files are moved on disk.`}
           </DialogDescription>
         </DialogHeader>
         {open && rendered.length > 0 && (

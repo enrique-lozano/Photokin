@@ -318,7 +318,7 @@ export function LibraryFilterDrawer({ trigger }: LibraryFilterDrawerProps) {
     </FilterSection>
   );
 
-  const formatCount = (count: number) => `${count.toLocaleString()} ${count === 1 ? 'photo' : 'photos'}`;
+  const formatCount = (count: number) => `${count.toLocaleString()} ${count === 1 ? 'item' : 'items'}`;
 
   return (
     <Drawer open={isOpen} onOpenChange={setIsOpen}>

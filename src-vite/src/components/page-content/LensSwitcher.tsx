@@ -19,7 +19,7 @@ export function LensSwitcher() {
       disabled: mapLensAvailable === false,
       title:
         mapLensAvailable === false
-          ? 'Map is unavailable: none of these photos have a location'
+          ? 'Map is unavailable: none of these items have a location'
           : 'Map: photos by location',
     },
     ...(facesLensAvailable

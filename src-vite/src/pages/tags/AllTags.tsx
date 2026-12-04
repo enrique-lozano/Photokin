@@ -208,7 +208,7 @@ function FeaturedTagCard({
           {tag.name}
         </span>
         <span className="text-xs text-muted-foreground">
-          {count.toLocaleString()} {count === 1 ? 'photo' : 'photos'}
+          {count.toLocaleString()} {count === 1 ? 'item' : 'items'}
           {childCount > 0 && ` · ${childCount} sub-${childCount === 1 ? 'tag' : 'tags'}`}
         </span>
       </button>

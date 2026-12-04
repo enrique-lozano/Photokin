@@ -15,7 +15,7 @@ import React, {
 import { SearchQuery } from '../../common/fileSearchFilters';
 import { RatingMode } from '../../common/ratingModeOptions';
 import { FilterCriteria } from '../../common/query/filters/FilterCriteria';
-import { addConditionsToQuery } from '../../common/searchQueryUtils';
+import { addConditionsToQuery, getConditions } from '../../common/searchQueryUtils';
 import { LightboxImageContext, LightboxNavigationScope, LightboxOrigin } from '../../context/LightboxContext';
 import { AssetDateField, AssetsService } from '../../db/api/services/assets.service.ts';
 import { useLiveQuery } from '../../db/connection/useLiveQuery.tsx';
@@ -177,6 +177,8 @@ export function TimelineGallery({
   const lens: Lens = effectiveLens === 'faces' ? 'grid' : effectiveLens;
   const setDisplayedElementsCount = useAppStore((state) => state.setDisplayedElementsCount);
   const setDisplayedElementsSizeBytes = useAppStore((state) => state.setDisplayedElementsSizeBytes);
+  const setDisplayedScopeTotal = useAppStore((state) => state.setDisplayedScopeTotal);
+  const libraryQuery = useAppStore((state) => state.searchQuery);
   const setGallerySelectionScope = useAppStore((state) => state.setGallerySelectionScope);
   const showHiddenItems = useHiddenItemsStore((state) => state.showHiddenItems);
   const countUnverifiedFaces = useSettingsStore((state) => state.countUnverifiedFaces);
@@ -211,6 +213,16 @@ export function TimelineGallery({
   // thumbnail. Derive a stable value-based key so the query only re-runs on real changes.
   const searchQueryKey = useMemo(() => JSON.stringify(searchQuery ?? null), [searchQuery]);
   const assetIdsFilterKey = useMemo(() => assetIdsFilter?.join(',') ?? null, [assetIdsFilter]);
+
+  // The query without the library filters (pages merge those in by reference), so the
+  // footer can say "X of Y" against this page's own scope. `null` when none applies.
+  const scopeQuery = useMemo(() => {
+    const libraryConditions = new Set(getConditions(libraryQuery));
+    const conditions = getConditions(searchQuery);
+    const scopeConditions = conditions.filter((condition) => !libraryConditions.has(condition));
+    return scopeConditions.length === conditions.length ? null : scopeConditions;
+  }, [searchQueryKey, libraryQuery]);
+  const scopeQueryKey = useMemo(() => JSON.stringify(scopeQuery), [scopeQuery]);
 
   // Stable scope object handed to the lightbox so it navigates within the same
   // filtered subset shown here. Keyed off the value-based keys above so it only
@@ -296,6 +308,27 @@ export function TimelineGallery({
   );
 
   useLayoutEffect(() => restoreScrollAnchor(), [sections, restoreScrollAnchor]);
+
+  const { data: scopeTotal } = useLiveQuery(
+    async () => {
+      if (!scopeQuery) return null;
+      const scopeSections = await AssetsService.getFileCountByMonth({
+        searchQuery: scopeQuery,
+        assetIds: assetIdsFilter,
+        dateField,
+      });
+      return scopeSections.reduce((acc, section) => acc + section.totalImages, 0);
+    },
+    ['assets', 'fileTags', 'tagRegionInfo'],
+    {
+      extDependencies: [scopeQueryKey, assetIdsFilterKey, dateField, showHiddenItems, countUnverifiedFaces],
+    },
+  );
+
+  useEffect(() => {
+    setDisplayedScopeTotal(scopeTotal ?? null);
+    return () => setDisplayedScopeTotal(null);
+  }, [scopeTotal, setDisplayedScopeTotal]);
 
   // The Map lens needs at least one geotagged photo in this list.
   useEffect(() => {
@@ -814,7 +847,7 @@ const TimelineSegment = memo(function TimelineSegment({
   const subLabelParts: string[] = [];
   if (showGroupCount) {
     const count = segment.images.length;
-    subLabelParts.push(`${count} ${count === 1 ? 'photo' : 'photos'}`);
+    subLabelParts.push(`${count} ${count === 1 ? 'item' : 'items'}`);
   }
   if (showGroupLocation && segment.location) {
     subLabelParts.push(segment.location);

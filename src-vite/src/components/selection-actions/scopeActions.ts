@@ -6,8 +6,8 @@ import type { BulkOutcome } from '@/system/bulkOutcome';
 import type { GalleryScope } from './galleryScope';
 import { personRegionIds } from './selectionMenuItems';
 
-function _photosLabel(count: number): string {
-  return `${count.toLocaleString()} ${count === 1 ? 'photo' : 'photos'}`;
+function _itemsLabel(count: number): string {
+  return `${count.toLocaleString()} ${count === 1 ? 'item' : 'items'}`;
 }
 
 async function _removeTag(
@@ -62,7 +62,7 @@ export function removeFromScope(scope: GalleryScope, assets: AssetInClient[]): v
 
   void trackBulkAction({
     title: `Removing tag “${scope.tagName}”`,
-    summary: (outcome) => `Removed “${scope.tagName}” from ${_photosLabel(outcome.total)}`,
+    summary: (outcome) => `Removed “${scope.tagName}” from ${_itemsLabel(outcome.total)}`,
     run: (onFileProgress) => _removeTag(assets, scope.tagId, onFileProgress),
   }).catch(() => {
     // The process tracker already surfaced the error toast + state.

@@ -18,7 +18,7 @@ import { useTrashDialog, type TrashDialogMode } from './trashDialogStore';
 import { ProcessKind } from '@/stores/processStore';
 
 function _label(count: number): string {
-  return `${count.toLocaleString()} ${count === 1 ? 'photo' : 'photos'}`;
+  return `${count.toLocaleString()} ${count === 1 ? 'item' : 'items'}`;
 }
 
 function _failureWarnings(failures: TrashFailure[]): string[] | undefined {

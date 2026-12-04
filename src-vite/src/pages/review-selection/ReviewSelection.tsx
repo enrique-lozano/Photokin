@@ -34,7 +34,7 @@ export function ReviewSelection() {
     <SecondaryTitleAndScrollableContent
       icon={<IconLayoutGrid size={22} />}
       title="Review selection"
-      subtitle={`${count.toLocaleString()} ${count === 1 ? 'photo' : 'photos'} in your basket`}
+      subtitle={`${count.toLocaleString()} ${count === 1 ? 'item' : 'items'} in your basket`}
       actions={
         <Button variant="outline" onClick={() => navigate(-1)}>
           Done

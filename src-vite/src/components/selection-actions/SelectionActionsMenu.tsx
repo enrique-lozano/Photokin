@@ -249,8 +249,8 @@ export function SelectionMenuBody({
   const galleryContext = useAppStore((state) => state.galleryContext);
   const scope = useGalleryScope();
   const sharedRating = useSelectionSharedRating();
-  const photosLabel = `${count} ${count === 1 ? 'photo' : 'photos'}`;
-  const trashLabel = `Move ${photosLabel} to Trash`;
+  const itemsLabel = `${count} ${count === 1 ? 'item' : 'items'}`;
+  const trashLabel = `Move ${itemsLabel} to Trash`;
 
   const selectedImages = useAppStore((state) => state.selectedImages);
   const assetIds = useMemo(() => selectedImages.map((image) => image.id), [selectedImages]);
@@ -302,12 +302,12 @@ export function SelectionMenuBody({
       <>
         <Item className="selection-menu__item" onSelect={api.restore}>
           <Icon glyph={IconRestore} />
-          {`Restore ${photosLabel}`}
+          {`Restore ${itemsLabel}`}
         </Item>
         <Separator />
         <Item className="selection-menu__item selection-menu__item--danger" onSelect={api.deletePermanently}>
           <Icon glyph={IconTrash} />
-          {`Delete ${photosLabel} permanently`}
+          {`Delete ${itemsLabel} permanently`}
           <MenuShortcut keys={['Del']} />
         </Item>
       </>
