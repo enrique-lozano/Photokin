@@ -2,7 +2,7 @@ import { usePageChrome } from '@/components/page-content/usePageChrome';
 import { ChipFiltersEmptyState } from '@/components/page-content/ChipFiltersEmptyState';
 import { FilterChipPlaceholders, FilterChipRow } from '@/components/page-content/FilterChipRow';
 import { HeroIcon } from '@/components/page-content/HeroIcon';
-import { HeroToggle } from '@/components/page-content/HeroToggle';
+import { ScopeToggle } from '@/components/page-content/ScopeToggle';
 import { useContentFilterChips } from '@/components/page-content/useContentFilterChips';
 import { SecondaryTitleAndScrollableContent } from '../search/SecondaryTitleAndScrollableContent';
 import { TimelineGallery } from '@/components/timeline-gallery/TimelineGallery';
@@ -12,7 +12,7 @@ import { EntityOverflowMenu, HeaderActionsBar } from '@/components/entity-action
 import { AssetsService } from '@/db/api/services/assets.service';
 import { useLiveQuery } from '@/db/connection/useLiveQuery';
 import { FilterCriteria } from '@/common/query/filters/FilterCriteria';
-import { IconArrowLeft, IconTag } from '@tabler/icons-react';
+import { IconArrowLeft, IconHierarchy, IconHierarchyOff, IconTag } from '@tabler/icons-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AppRoutes, tagDetailPath } from '@/router';
@@ -203,9 +203,16 @@ export function TagDetail() {
       }
       scopeControls={
         descendantTags.length > 0 ? (
-          <HeroToggle label="Include subtags" checked={includeSubtags} onCheckedChange={setIncludeSubtags} />
+          <ScopeToggle
+            icon={<IconHierarchy size={16} />}
+            offIcon={<IconHierarchyOff size={16} />}
+            label="Include subtags"
+            checked={includeSubtags}
+            onCheckedChange={setIncludeSubtags}
+          />
         ) : undefined
       }
+      quickFilters
       galleryLayout
       content={
         <>

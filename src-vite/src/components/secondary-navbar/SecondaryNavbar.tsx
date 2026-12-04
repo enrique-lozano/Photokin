@@ -58,7 +58,9 @@ export function SecondaryNavbar({ title, children, scrollWatch, scrollToItemId }
       if (!dragState) return;
 
       const deltaX = event.clientX - dragState.startX;
-      const nextWidth = Math.min(560, Math.max(260, Math.round(dragState.startWidth + deltaX)));
+      const parentWidth = sidebarRef.current?.parentElement?.clientWidth ?? Number.POSITIVE_INFINITY;
+      const maxWidth = Math.min(560, parentWidth / 2);
+      const nextWidth = Math.min(maxWidth, Math.max(260, Math.round(dragState.startWidth + deltaX)));
       setSecondaryNavbarWidth(nextWidth);
     };
 

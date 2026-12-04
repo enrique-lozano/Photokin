@@ -3,16 +3,20 @@ import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { useAppStore } from '@/stores/appState';
 import { useSettingsStore } from '@/stores/settingsStore';
-import { IconChevronUp, IconFilter, IconMinus, IconPlus } from '@tabler/icons-react';
+import { IconChevronUp, IconSparkles, IconMinus, IconPlus } from '@tabler/icons-react';
 import clsx from 'clsx';
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, type ReactNode } from 'react';
 import { GalleryLayoutControl } from './GalleryLayoutControl';
 import { GroupSortControl } from './GroupSortControl';
 import { LensSwitcher } from './LensSwitcher';
 
 interface SecondaryToolbarProps {
-  /** The page has quick filters, so the toolbar offers their show/hide chip. */
+  /** The page has quick filters, so the toolbar offers their show/hide button. */
   hasQuickFilters: boolean;
+  /** Chips exist right now; without them the show/hide button is disabled. */
+  hasQuickFilterChips: boolean;
+  /** Page-specific scope toggles (e.g. "Include sub-albums"), shown after the quick-filters button. */
+  scopeControls?: ReactNode;
   /** The view has no photo grid (a person's Faces): only size and select apply. */
   gridControls: boolean;
 }
@@ -22,7 +26,12 @@ interface SecondaryToolbarProps {
  * thumbnail size and select. It folds into a thin handle (persisted) and sizes
  * its labels from its own width, not the window's.
  */
-export function SecondaryToolbar({ hasQuickFilters, gridControls }: SecondaryToolbarProps) {
+export function SecondaryToolbar({
+  hasQuickFilters,
+  hasQuickFilterChips,
+  scopeControls,
+  gridControls,
+}: SecondaryToolbarProps) {
   const expanded = useSettingsStore((state) => state.showSecondaryToolbar);
   const setExpanded = useSettingsStore((state) => state.setShowSecondaryToolbar);
   const showQuickFilters = useSettingsStore((state) => state.showQuickFilters);
@@ -56,17 +65,23 @@ export function SecondaryToolbar({ hasQuickFilters, gridControls }: SecondaryToo
 
         {hasQuickFilters && (
           <Button
-            variant="outline"
+            variant={showQuickFilters && hasQuickFilterChips ? 'outline-primary' : 'outline'}
             size="sm"
-            className={clsx('secondary-toolbar__chip', showQuickFilters && 'secondary-toolbar__chip--active')}
+            className={clsx(
+              'secondary-toolbar__chip',
+              !showQuickFilters && activeCount > 0 && 'border-primary/50 [&_svg]:text-primary',
+            )}
+            disabled={!hasQuickFilterChips}
             aria-pressed={showQuickFilters}
             title={showQuickFilters ? 'Hide quick filters' : 'Show quick filters'}
             onClick={() => setShowQuickFilters(!showQuickFilters)}
           >
-            <IconFilter size={16} aria-hidden="true" />
+            <IconSparkles size={16} aria-hidden="true" />
             {activeCount > 0 && <span className="secondary-toolbar__badge">{activeCount}</span>}
           </Button>
         )}
+
+        {scopeControls}
 
         <span className="flex-1" />
 

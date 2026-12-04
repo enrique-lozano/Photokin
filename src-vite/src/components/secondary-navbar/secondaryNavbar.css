@@ -3,6 +3,8 @@
 .page-sidebar {
   position: relative;
   width: var(--page-sidebar-current-width, var(--submenu-width));
+  /* On small windows the list never takes more than half of the page. */
+  max-width: 50%;
   height: 100%;
   flex-shrink: 0;
 

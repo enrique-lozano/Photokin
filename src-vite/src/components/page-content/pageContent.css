@@ -626,11 +626,6 @@
   border-radius: 9999px;
 }
 
-.secondary-toolbar__chip--active {
-  border-color: hsl(var(--primary) / 0.4);
-  background: hsl(var(--primary) / 0.12);
-}
-
 .secondary-toolbar__badge {
   min-width: 18px;
   padding: 0 5px;
@@ -719,37 +714,16 @@
   }
 }
 
-/* Scope toggles live in the toolbar: same shape as the chips beside them. */
-.secondary-toolbar .hero-toggle {
-  height: 32px;
-  /* The base rule pins collapsed toggles to a 30px width, which squeezed the icon to a dot. */
-  width: auto;
-  padding: 0 12px;
-  gap: 6px;
-  border-radius: 9999px;
-  flex-shrink: 0;
-  border-color: hsl(var(--foreground) / 0.16);
-  background-color: hsl(var(--foreground) / 0.04);
-  @apply font-medium;
-}
-
-/* Active: the same soft primary tint as the active lens and the Quick chip, not a solid fill. */
-.secondary-toolbar .hero-toggle--active {
-  border-color: hsl(var(--primary) / 0.4);
-  background-color: hsl(var(--primary) / 0.12);
-  color: hsl(var(--primary));
-}
-
-.secondary-toolbar .hero-toggle--active:hover {
-  background-color: hsl(var(--primary) / 0.18);
-}
-
-@container secondary-toolbar (max-width: 640px) {
-  .secondary-toolbar .hero-toggle__label {
+/* Narrow toolbars: the sort button folds to its icon, then the size slider goes,
+   so the controls that matter stay reachable without horizontal scrolling. */
+@container secondary-toolbar (max-width: 600px) {
+  .secondary-toolbar__chip-label {
     display: none;
   }
+}
 
-  .secondary-toolbar .hero-toggle {
-    padding: 0 8px;
+@container secondary-toolbar (max-width: 440px) {
+  .secondary-toolbar__size {
+    display: none;
   }
 }

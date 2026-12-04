@@ -42,6 +42,8 @@ type SecondaryTitleAndScrollableContentProps = {
   compactActions?: ReactNode;
   /** Sub-header filter chips (left side). */
   filters?: ReactNode;
+  /** The page offers quick filters, so the toolbar shows their show/hide button (disabled while there are none). */
+  quickFilters?: boolean;
   /** Scope toggles (Include sub-albums, …); shown in the toolbar, never in the quick-filters row. */
   scopeControls?: ReactNode;
   /**
@@ -74,6 +76,7 @@ export function SecondaryTitleAndScrollableContent({
   actions,
   compactActions,
   filters,
+  quickFilters = false,
   scopeControls,
   galleryLayout = false,
   heroBelow,
@@ -100,7 +103,12 @@ export function SecondaryTitleAndScrollableContent({
     const showFiltersRow = hasFilters && (showQuickFilters || activeQuickFilters > 0);
     resolvedSubHeader = (
       <div className="secondary-headers">
-        <SecondaryToolbar hasQuickFilters={hasFilters} gridControls={galleryLayout === true} />
+        <SecondaryToolbar
+          hasQuickFilters={quickFilters}
+          hasQuickFilterChips={hasFilters}
+          scopeControls={scopeControls}
+          gridControls={galleryLayout === true}
+        />
         {hasFilters && (
           <div className={clsx('secondary-row', showFiltersRow && 'is-open')} inert={!showFiltersRow}>
             <div className="secondary-row__inner">
@@ -142,15 +150,7 @@ export function SecondaryTitleAndScrollableContent({
           roundCover={roundCover}
           eyebrow={<HeroBreadcrumb title={breadcrumbTitle} />}
           title={heroTitle}
-          meta={
-            subtitle || scopeControls ? (
-              <>
-                {subtitle}
-                {subtitle && scopeControls && <span aria-hidden="true">·</span>}
-                {scopeControls}
-              </>
-            ) : undefined
-          }
+          meta={subtitle}
           actions={actions}
         />
       }

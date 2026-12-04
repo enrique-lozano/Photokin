@@ -572,6 +572,7 @@ function PlacesContent() {
               title={area ? 'Map area' : (selectedCountry?.label ?? selectedPlace?.primaryLabel)}
               subtitle={area ? 'Photos with GPS coordinates' : _placeSubtitle(selectedCountry, selectedPlace)}
               filters={chipsFilter}
+              quickFilters
               galleryLayout
               content={
                 <TimelineGallery

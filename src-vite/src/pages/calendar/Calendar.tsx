@@ -329,6 +329,7 @@ export function CalendarPage() {
                   />
                 )
               }
+              quickFilters
               galleryLayout
               content={
                 <TimelineGallery

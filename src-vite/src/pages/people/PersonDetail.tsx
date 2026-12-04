@@ -263,6 +263,7 @@ export function PersonDetail() {
             <FilterChipPlaceholders />
           ) : undefined
         }
+        quickFilters
         galleryLayout
         content={
           <>

@@ -2,7 +2,7 @@ import { useHasActiveLibraryFilters } from '@/components/app-shell/ClearLibraryF
 import { ChipFiltersEmptyState } from '@/components/page-content/ChipFiltersEmptyState';
 import { FilterChipPlaceholders, FilterChipRow } from '@/components/page-content/FilterChipRow';
 import { HeroIcon } from '@/components/page-content/HeroIcon';
-import { HeroToggle } from '@/components/page-content/HeroToggle';
+import { ScopeToggle } from '@/components/page-content/ScopeToggle';
 import { useContentFilterChips } from '@/components/page-content/useContentFilterChips';
 import { usePageChrome } from '@/components/page-content/usePageChrome';
 import { Button } from '@/components/ui/button.tsx';
@@ -24,6 +24,8 @@ import {
   IconFolderBolt,
   IconFolderFilled,
   IconHeart,
+  IconHierarchy,
+  IconHierarchyOff,
   IconPhoto,
   IconPlus,
   IconRestore,
@@ -626,13 +628,16 @@ export function AlbumsPage() {
             }
             scopeControls={
               activeAlbumView === 'selectedAlbums' && selectedEntry && selectedEntry.children.length > 0 ? (
-                <HeroToggle
+                <ScopeToggle
+                  icon={<IconHierarchy size={16} />}
+                  offIcon={<IconHierarchyOff size={16} />}
                   label="Include sub-albums"
                   checked={selectChildMode}
                   onCheckedChange={setSelectChildMode}
                 />
               ) : undefined
             }
+            quickFilters
             galleryLayout
             content={
               <TimelineGallery
