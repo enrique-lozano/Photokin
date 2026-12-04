@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Slider } from '@/components/ui/slider';
 import { useAppStore } from '@/stores/appState';
 import { useSettingsStore } from '@/stores/settingsStore';
-import { IconChevronUp, IconSparkles, IconMinus, IconPlus } from '@tabler/icons-react';
+import { IconChevronDown, IconChevronUp, IconFilterSpark, IconMinus, IconPlus } from '@tabler/icons-react';
 import clsx from 'clsx';
 import { useLayoutEffect, type ReactNode } from 'react';
 import { GalleryLayoutControl } from './GalleryLayoutControl';
@@ -76,8 +76,16 @@ export function SecondaryToolbar({
             title={showQuickFilters ? 'Hide quick filters' : 'Show quick filters'}
             onClick={() => setShowQuickFilters(!showQuickFilters)}
           >
-            <IconSparkles size={16} aria-hidden="true" />
+            <IconFilterSpark size={16} aria-hidden="true" />
             {activeCount > 0 && <span className="secondary-toolbar__badge">{activeCount}</span>}
+            <IconChevronDown
+              size={12}
+              className={clsx(
+                'opacity-70 transition-transform duration-200 motion-reduce:transition-none',
+                showQuickFilters && hasQuickFilterChips && 'rotate-180',
+              )}
+              aria-hidden="true"
+            />
           </Button>
         )}
 
