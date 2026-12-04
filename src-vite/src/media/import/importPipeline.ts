@@ -27,7 +27,7 @@ async function _drain(
   beginImportWork();
   try {
     reporter?.throwIfStopped();
-    reporter?.update({ title: 'Reading photo details' });
+    reporter?.update({ message: 'Reading photo details…' });
     const metadataTotal = await AssetsService.getPendingMetadataCount(MetadataStage.Discovered);
     debugLog(traceId, 'metadata-start', { files: metadataTotal, batchSize: IMPORT_BATCH_SIZE });
     const metadataStartedAt = performance.now();

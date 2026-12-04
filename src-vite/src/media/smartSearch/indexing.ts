@@ -41,7 +41,7 @@ const CLIP_DIRECT_IMAGE_FORMATS = new Set(
 
 type IndexingPhase = 'preparing' | 'embedding';
 
-const INDEXING_PROCESS_TITLE = 'Indexing for search';
+const INDEXING_PROCESS_TITLE = 'Search indexing';
 
 /**
  * Whether `process` is work that leaves the smart search index incomplete: the
@@ -221,7 +221,8 @@ export function startBackgroundIndexing(options: { rebuild?: boolean; startup?: 
       title: INDEXING_PROCESS_TITLE,
       canStop: true,
       canPause: true,
-      successMessage: 'Search indexing complete',
+      successMessage: (total: number) =>
+        total === 0 ? 'Up to date' : `${total.toLocaleString()} photo${total === 1 ? '' : 's'} indexed`,
       errorMessage: (error) => `Could not index for search: ${String(error)}`,
     },
     (reporter) => _indexPendingAssetsInQueuedBatches(reporter),

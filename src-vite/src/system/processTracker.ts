@@ -158,7 +158,7 @@ export async function trackProcess<T>(
 
     useProcessStore.getState().finishProcess(id, {
       status: 'success',
-      message: successMessage || `${config.title} completed`,
+      message: successMessage || (config.successMessage === false ? 'Completed' : `${config.title} completed`),
       warnings: warnings && warnings.length > 0 ? warnings : undefined,
       successAction,
     });

@@ -53,7 +53,7 @@ export function initImageEditorHost(): void {
               reply.data = await trackProcess(
                 {
                   kind: ProcessKind.Generic,
-                  title: 'Saving photo',
+                  title: 'Photo edit',
                   successMessage: payload.overwrite ? 'Photo updated' : 'Edited copy saved',
                 },
                 () =>

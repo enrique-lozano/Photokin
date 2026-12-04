@@ -218,11 +218,6 @@
   flex: none;
 }
 
-.process-task__state {
-  flex: none;
-  @apply text-xs text-muted-foreground;
-}
-
 .process-task__progress {
   display: flex;
   align-items: center;

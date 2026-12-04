@@ -21,10 +21,10 @@ async function _runReload(assets: AssetInClient[]): Promise<void> {
   await trackProcess(
     {
       kind: ProcessKind.Generic,
-      title: 'Reloading metadata',
+      title: 'Metadata reload',
       progress: 0,
       successMessage: (result: { reloaded: number; warnings: string[] }) =>
-        `Reloaded metadata for ${_label(result.reloaded)}`,
+        `${_label(result.reloaded)} reloaded`,
       getWarnings: (result) => result.warnings,
     },
     async (reporter: ProcessReporter) => {
@@ -43,10 +43,10 @@ async function _runWrite(assets: AssetInClient[]): Promise<void> {
   await trackProcess(
     {
       kind: ProcessKind.Generic,
-      title: 'Writing metadata to files',
+      title: 'Metadata write',
       progress: 0,
       successMessage: (result: { written: number; warnings: string[] }) =>
-        `Wrote metadata to ${_label(result.written)}`,
+        `${_label(result.written)} updated`,
       getWarnings: (result) => result.warnings,
     },
     async (reporter: ProcessReporter) => {

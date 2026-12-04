@@ -26,7 +26,7 @@ export enum ProcessKind {
 export interface AppProcess {
   id: string;
   kind: ProcessKind;
-  /** Short headline, e.g. "Importing photos". */
+  /** Short headline, e.g. "Photo import". */
   title: string;
   /** Current step detail, e.g. "Reading metadata · 42%". */
   message?: string;

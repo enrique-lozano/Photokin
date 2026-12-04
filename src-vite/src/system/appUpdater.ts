@@ -115,7 +115,7 @@ export async function installAppUpdate(): Promise<void> {
     await trackProcess(
       {
         kind: ProcessKind.Generic,
-        title: 'Updating Photokin',
+        title: 'Photokin update',
         message: 'Looking for the update…',
         successMessage: false,
         errorMessage: (error) =>
@@ -125,7 +125,7 @@ export async function installAppUpdate(): Promise<void> {
         const update = await checkForAppUpdate();
         if (!update) throw new Error('No update is available');
 
-        reporter.update({ title: `Updating to Photokin ${update.version}`, message: 'Downloading…' });
+        reporter.update({ title: `Photokin update · ${update.version}`, message: 'Downloading…' });
         let totalBytes = 0;
         let downloadedBytes = 0;
         await update.download((event) => {

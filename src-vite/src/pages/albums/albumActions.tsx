@@ -39,7 +39,7 @@ export function useAlbumActions(album: AlbumInClient): EntityAction[] {
     trackProcess(
       {
         kind: ProcessKind.Sync,
-        title: `Syncing "${album.name}"`,
+        title: `Album sync · ${album.name}`,
         message: 'Waiting in queue…',
         canStop: true,
         successMessage: false,
@@ -72,7 +72,7 @@ export function useAlbumActions(album: AlbumInClient): EntityAction[] {
     trackProcess<{ reloaded: number; warnings: string[] }>(
       {
         kind: ProcessKind.Sync,
-        title: `Reloading metadata · "${album.name}"`,
+        title: `Metadata reload · ${album.name}`,
         message: 'Waiting in queue…',
         successMessage: ({ reloaded }) =>
           `Reloaded metadata for ${reloaded} ${reloaded === 1 ? 'file' : 'files'}.`,
@@ -89,7 +89,7 @@ export function useAlbumActions(album: AlbumInClient): EntityAction[] {
     trackProcess<{ rebuilt: number; warnings: string[] }>(
       {
         kind: ProcessKind.Generic,
-        title: `Rebuilding thumbnails · "${album.name}"`,
+        title: `Thumbnail rebuild · ${album.name}`,
         message: 'Waiting in queue…',
         successMessage: ({ rebuilt }) => `Rebuilt ${rebuilt} ${rebuilt === 1 ? 'thumbnail' : 'thumbnails'}.`,
         errorMessage: (error) => `Rebuild failed: ${String(error)}`,
@@ -116,7 +116,7 @@ export function useAlbumActions(album: AlbumInClient): EntityAction[] {
     trackProcess<{ written: number; warnings: string[] }>(
       {
         kind: ProcessKind.Generic,
-        title: `Writing metadata · "${album.name}"`,
+        title: `Metadata write · ${album.name}`,
         message: 'Waiting in queue…',
         successMessage: ({ written }) => `Wrote metadata to ${written} ${written === 1 ? 'file' : 'files'}.`,
         errorMessage: (error) => `Metadata write failed: ${String(error)}`,

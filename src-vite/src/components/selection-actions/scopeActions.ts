@@ -61,7 +61,7 @@ export function removeFromScope(scope: GalleryScope, assets: AssetInClient[]): v
   }
 
   void trackBulkAction({
-    title: `Removing tag “${scope.tagName}”`,
+    title: `Remove tag “${scope.tagName}”`,
     summary: (outcome) => `Removed “${scope.tagName}” from ${_itemsLabel(outcome.total)}`,
     run: (onFileProgress) => _removeTag(assets, scope.tagId, onFileProgress),
   }).catch(() => {

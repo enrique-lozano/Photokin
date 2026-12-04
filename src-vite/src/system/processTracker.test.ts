@@ -88,7 +88,7 @@ describe('trackProcess lifecycle', () => {
 
   it('does not duplicate completion feedback when the caller opts out', async () => {
     await trackProcess(
-      { kind: ProcessKind.Sync, title: 'Syncing library', successMessage: false },
+      { kind: ProcessKind.Sync, title: 'Library sync', successMessage: false },
       async () => undefined,
     );
 
@@ -113,7 +113,7 @@ describe('trackProcess lifecycle', () => {
       trackProcess(
         {
           kind: ProcessKind.Sync,
-          title: 'Syncing library',
+          title: 'Library sync',
           successMessage: false,
           errorMessage: (error) => `Sync failed: ${String(error)}`,
         },
@@ -174,7 +174,7 @@ describe('trackProcess lifecycle', () => {
       },
     );
     const process = useProcessStore.getState().processes[0];
-    expect(toast.info).toHaveBeenCalledWith('Scanning', { id: process.id, duration: 4_000 });
+    expect(toast.info).toHaveBeenCalledWith('Scanning', { id: process.id, duration: 4_000, spinner: true });
     expect(toast.dismiss).toHaveBeenCalledWith(process.id);
   });
 

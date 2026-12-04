@@ -26,7 +26,7 @@ export function startStartupFolderCheck(): boolean {
   void trackProcess(
     {
       kind: ProcessKind.Sync,
-      title: 'Checking library folders',
+      title: 'Library folder check',
       message: 'Waiting in queue…',
       canStop: true,
       successMessage: false,

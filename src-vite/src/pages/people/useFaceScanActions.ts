@@ -101,7 +101,7 @@ export function useFaceScanActions(): FaceScanActions {
         await trackProcess<FindFacesSummary>(
           {
             kind: ProcessKind.FaceDetect,
-            title: 'Finding faces',
+            title: 'Face scan',
             message: 'Loading photos…',
             canStop: true,
             successMessage: _buildFindSuccessMessage,
@@ -152,7 +152,7 @@ export function useFaceScanActions(): FaceScanActions {
         const summary = await trackProcess<FaceRecognizeSummary>(
           {
             kind: ProcessKind.FaceRecognize,
-            title: 'Recognizing faces',
+            title: 'Face recognition',
             message: 'Comparing unverified faces…',
             canStop: true,
             successMessage: (summary) => `Face recognition finished · ${describeRecognizeResult(summary)}`,

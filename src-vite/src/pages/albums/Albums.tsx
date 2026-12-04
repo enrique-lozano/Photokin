@@ -163,7 +163,7 @@ export function AlbumsPage() {
     trackProcess(
       {
         kind: ProcessKind.Sync,
-        title: 'Syncing albums',
+        title: 'Album sync',
         message: 'Waiting in queue…',
         canStop: true,
         // A detailed summary toast is built from the sync result.

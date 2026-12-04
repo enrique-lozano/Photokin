@@ -38,7 +38,7 @@ export function MoveAlbumDialog({ source, target, error, open, onOpenChange }: M
       await trackProcess(
         {
           kind: ProcessKind.Generic,
-          title: `Moving album · ${source.name}`,
+          title: `Album move · ${source.name}`,
           successMessage: `Moved "${source.name}" into ${destination}`,
         },
         () => AlbumsService.move(source, target),

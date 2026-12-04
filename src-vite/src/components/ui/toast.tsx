@@ -49,6 +49,8 @@ export interface AppToastOptions {
   duration?: number | false;
   /** Optional inline action button (e.g. "Undo"); dismisses the toast on click. */
   action?: AppToastAction;
+  /** Shows the loading spinner instead of the type icon, for timed "in progress" notices. */
+  spinner?: boolean;
 }
 
 /** Messages for {@link toast.promise}; success/error may derive from the value. */
@@ -118,7 +120,7 @@ function emit(type: TypeOptions, message: ReactNode, options?: AppToastOptions):
 
   const content = <ToastBody title={message} description={options?.description} action={wrappedAction} />;
   const autoClose = options?.duration ?? DEFAULT_DURATION[type];
-  const icon = iconForType(type);
+  const icon = options?.spinner ? LOADING_ICON : iconForType(type);
 
   if (options?.id !== undefined && toastify.isActive(options.id)) {
     toastify.update(options.id, { render: content, type, autoClose, isLoading: false, icon });

@@ -82,7 +82,7 @@ describe('face scan cancellation', () => {
     expect(rates.recordMatchRun).not.toHaveBeenCalled();
     expect(toast.error).not.toHaveBeenCalled();
     expect(toast.success).not.toHaveBeenCalled();
-    expect(toast.info).toHaveBeenLastCalledWith('Finding faces stopped', expect.any(Object));
+    expect(toast.info).toHaveBeenLastCalledWith('Face scan stopped', expect.any(Object));
   });
 
   it.each(['findFaces', 'recognizeFaces'] as const)(

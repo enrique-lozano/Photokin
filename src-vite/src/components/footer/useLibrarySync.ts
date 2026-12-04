@@ -32,7 +32,7 @@ export function useLibrarySync() {
     trackProcess(
       {
         kind: ProcessKind.Sync,
-        title: 'Syncing library',
+        title: 'Library sync',
         message: 'Waiting in queue…',
         canStop: true,
         // A detailed summary toast is built from the sync result.

@@ -16,7 +16,7 @@ export function useDuplicateRemoval(): (assets: TrashableAsset[]) => Promise<voi
     await trackProcess(
       {
         kind: ProcessKind.Generic,
-        title: 'Moving to Trash',
+        title: 'Move to Trash',
         message: `Removing ${assets.length.toLocaleString()} photo${assets.length === 1 ? '' : 's'}…`,
         successMessage: (result: MoveToTrashResult) =>
           `Moved ${result.trashedIds.length.toLocaleString()} photo${

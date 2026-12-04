@@ -93,7 +93,7 @@ export function AddAlbumsModal({ open, onOpenChange }: AddAlbumsModalProps) {
     trackProcess(
       {
         kind: ProcessKind.Import,
-        title: 'Importing photos',
+        title: 'Photo import',
         message: `Preparing ${validDirectories.length} ${foldersLabel}…`,
         canStop: true,
         successMessage: `${validDirectories.length} album ${foldersLabel} added successfully`,

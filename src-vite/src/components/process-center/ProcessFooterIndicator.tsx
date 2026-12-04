@@ -72,6 +72,17 @@ function ProcessProgress({ process }: { process: AppProcess }) {
   );
 }
 
+function _shortTimeAgo(timestamp: number): string {
+  return timeAgo(timestamp)
+    .replace(/(\d+) seconds?/, '$1s')
+    .replace(/(\d+) minutes?/, '$1min')
+    .replace(/(\d+) hours?/, '$1h')
+    .replace(/(\d+) days?/, '$1d')
+    .replace(/(\d+) weeks?/, '$1w')
+    .replace(/(\d+) months?/, '$1mo')
+    .replace(/(\d+) years?/, '$1y');
+}
+
 function ProcessRow({ process, onShowWarnings }: { process: AppProcess; onShowWarnings: () => void }) {
   const running = process.status === 'running';
   const finishedAt = process.finishedAt ?? process.updatedAt;
@@ -90,6 +101,14 @@ function ProcessRow({ process, onShowWarnings }: { process: AppProcess; onShowWa
               ? IconPlayerPause
               : KindIcon;
   const detail = process.status === 'error' ? process.error ?? process.message : process.message;
+  const finishedAgo = running ? null : _shortTimeAgo(finishedAt);
+  const stateLabel = hasWarnings
+    ? 'Completed with warnings'
+    : process.status === 'success'
+      ? 'Done'
+      : process.status === 'error'
+        ? 'Failed'
+        : 'Stopped';
 
   return (
     <li
@@ -143,20 +162,6 @@ function ProcessRow({ process, onShowWarnings }: { process: AppProcess; onShowWa
             </div>
           ) : (
             <div className="process-task__actions">
-              <span className="process-task__state">
-                <span className="sr-only">
-                  {hasWarnings ? 'Completed with warnings' : process.status === 'success' ? 'Done' : process.status === 'error' ? 'Failed' : 'Stopped'}
-                  {' · '}
-                </span>
-                {timeAgo(finishedAt)
-                  .replace(/(\d+) seconds?/, '$1s')
-                  .replace(/(\d+) minutes?/, '$1min')
-                  .replace(/(\d+) hours?/, '$1h')
-                  .replace(/(\d+) days?/, '$1d')
-                  .replace(/(\d+) weeks?/, '$1w')
-                  .replace(/(\d+) months?/, '$1mo')
-                  .replace(/(\d+) years?/, '$1y')}
-              </span>
               <Button
                 type="button"
                 size="icon-xs"
@@ -180,7 +185,12 @@ function ProcessRow({ process, onShowWarnings }: { process: AppProcess; onShowWa
             {progressText(process) && <span className="process-task__count">{progressText(process)}</span>}
           </div>
         )}
-        {detail && <p className="process-task__detail">{detail}</p>}
+        {(detail || finishedAgo) && (
+          <p className="process-task__detail">
+            {!running && <span className="sr-only">{stateLabel}. </span>}
+            {[detail, finishedAgo].filter(Boolean).join(' · ')}
+          </p>
+        )}
 
         {!running && process.warnings && process.warnings.length > 0 && (
           <Button

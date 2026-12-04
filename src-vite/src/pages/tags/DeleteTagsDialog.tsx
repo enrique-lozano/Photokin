@@ -93,7 +93,7 @@ export function DeleteTagsDialog(props: DeleteTagsDialogProps) {
         await trackProcess(
           {
             kind: ProcessKind.Generic,
-            title: entityKind === 'person' ? `Removing person · ${name}` : `Deleting tag · ${name}`,
+            title: entityKind === 'person' ? `Person removal · ${name}` : `Tag deletion · ${name}`,
             progress: 0,
             successMessage: entityKind === 'person' ? `Person "${name}" removed` : `Tag "${name}" deleted`,
             getWarnings: (result: { warnings: string[] }) => result.warnings,

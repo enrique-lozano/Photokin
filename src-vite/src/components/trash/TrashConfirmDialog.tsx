@@ -72,7 +72,7 @@ async function _run(mode: TrashDialogMode, assets: AssetInClient[]): Promise<voi
     await trackProcess(
       {
         kind: ProcessKind.Generic,
-        title: 'Moving to Trash',
+        title: 'Move to Trash',
         message: `Moving ${_label(assets.length)} to Trash…`,
         successMessage: (result) => `Moved ${_label(result.trashedIds.length)} to Trash`,
         errorMessage: (error) => `Could not move to Trash: ${String(error)}`,
@@ -90,7 +90,7 @@ async function _run(mode: TrashDialogMode, assets: AssetInClient[]): Promise<voi
     await trackProcess(
       {
         kind: ProcessKind.Generic,
-        title: 'Restoring from Trash',
+        title: 'Restore from Trash',
         message: `Restoring ${_label(assets.length)}…`,
         successMessage: (result) => `Restored ${_label(result.restoredIds.length)}`,
         errorMessage: (error) => `Could not restore: ${String(error)}`,
@@ -105,7 +105,7 @@ async function _run(mode: TrashDialogMode, assets: AssetInClient[]): Promise<voi
     await trackProcess(
       {
         kind: ProcessKind.Generic,
-        title: 'Deleting permanently',
+        title: 'Permanent deletion',
         message: `Permanently deleting ${_label(assets.length)}…`,
         successMessage: (result) => `Permanently deleted ${_label(result.deletedIds.length)}`,
         errorMessage: (error) => `Could not delete: ${String(error)}`,
@@ -120,7 +120,7 @@ async function _run(mode: TrashDialogMode, assets: AssetInClient[]): Promise<voi
   await trackProcess(
     {
       kind: ProcessKind.Generic,
-      title: 'Emptying Trash',
+      title: 'Empty Trash',
       message: 'Emptying Trash…',
       successMessage: (result) => `Trash emptied · ${_label(result.deletedIds.length)}`,
       errorMessage: (error) => `Could not empty Trash: ${String(error)}`,

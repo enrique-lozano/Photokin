@@ -21,9 +21,9 @@ async function _run(assets: AssetInClient[]): Promise<void> {
   await trackProcess(
     {
       kind: ProcessKind.Generic,
-      title: `Removing face data · ${_photosLabel(assets.length)}`,
+      title: 'Face data removal',
       progress: 0,
-      successMessage: () => `Removed face data from ${_photosLabel(assets.length)}`,
+      successMessage: () => `Cleared from ${_photosLabel(assets.length)}`,
       getWarnings: (result: { warnings: string[] }) => result.warnings,
     },
     async (reporter) => {

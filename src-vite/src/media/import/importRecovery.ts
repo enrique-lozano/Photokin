@@ -29,7 +29,7 @@ export function recoverIncompleteImports(): Promise<void> {
       await trackProcess(
         {
           kind: ProcessKind.Import,
-          title: 'Finishing photo import',
+          title: 'Import recovery',
           message: 'Checking unfinished work…',
           canStop: true,
           successMessage: false,

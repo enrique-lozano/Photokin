@@ -5,7 +5,7 @@ import { useProcessWarningsDialog } from './ProcessWarningsDialog';
 /** Briefly announces the start; live progress and results are shown in the footer. */
 export function showProcessToast(id: string): void {
   const process = useProcessStore.getState().processes.find((item) => item.id === id);
-  if (process) toast.info(process.title, { id, duration: 4_000 });
+  if (process) toast.info(process.title, { id, duration: 4_000, spinner: true });
 }
 
 export function dismissProcessResultToast(id: string): void {

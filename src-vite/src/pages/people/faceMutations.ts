@@ -183,7 +183,7 @@ export async function hideFaces(regionIds: string[], onFileProgress?: FileProgre
  */
 export async function confirmFacesWithUndo(regionIds: string[]): Promise<void> {
   await trackBulkAction({
-    title: 'Confirming faces',
+    title: 'Confirm faces',
     summary: (outcome) =>
       `Confirmed ${outcome.total.toLocaleString()} ${outcome.total === 1 ? 'face' : 'faces'}`,
     run: (onFileProgress) => confirmFaces(regionIds, onFileProgress),
@@ -194,7 +194,7 @@ export async function discardFacesWithReceipt(regionIds: string[]): Promise<void
   if (regionIds.length === 0) return;
 
   await trackBulkAction({
-    title: 'Discarding faces',
+    title: 'Discard faces',
     summary: (outcome) =>
       outcome.total === 1 ? 'Face discarded' : `${outcome.total.toLocaleString()} faces discarded`,
     run: (onFileProgress) => discardFaces(regionIds, onFileProgress),
@@ -208,7 +208,7 @@ export async function discardFacesWithReceipt(regionIds: string[]): Promise<void
 export async function dismissSuggestionsWithUndo(regionIds: string[]): Promise<void> {
   if (regionIds.length === 0) return;
   await trackBulkAction({
-    title: 'Dismissing suggestions',
+    title: 'Dismiss suggestions',
     summary: (outcome) =>
       outcome.total === 1
         ? 'Suggestion dismissed'
@@ -236,7 +236,7 @@ export async function breakUpFaceGroup(regionIds: string[]): Promise<BulkOutcome
 export async function hideFacesWithUndo(regionIds: string[]): Promise<void> {
   if (regionIds.length === 0) return;
   await trackBulkAction({
-    title: 'Ignoring faces',
+    title: 'Ignore faces',
     summary: (outcome) =>
       outcome.total === 1 ? 'Face ignored' : `${outcome.total.toLocaleString()} faces ignored`,
     run: (onFileProgress) => hideFaces(regionIds, onFileProgress),
@@ -263,7 +263,7 @@ export async function unassignFaces(
 export async function removePhotosFromPersonWithUndo(regionIds: string[], personName: string): Promise<void> {
   if (regionIds.length === 0) return;
   await trackBulkAction({
-    title: `Removing photos from ${personName}`,
+    title: `Remove photos from ${personName}`,
     summary: (outcome) =>
       `Removed ${outcome.fileCount.toLocaleString()} ${outcome.fileCount === 1 ? 'photo' : 'photos'} from ${personName}`,
     run: (onFileProgress) => unassignFaces(regionIds, onFileProgress),

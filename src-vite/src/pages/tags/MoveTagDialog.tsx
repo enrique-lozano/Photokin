@@ -37,7 +37,7 @@ export function MoveTagDialog({ source, target, error, open, onOpenChange }: Mov
       await trackProcess(
         {
           kind: ProcessKind.Generic,
-          title: `Moving tag · ${source.name}`,
+          title: `Tag move · ${source.name}`,
           progress: 0,
           successMessage: `Moved "${source.name}" into ${destination}`,
           getWarnings: (result: { warnings: string[] }) => result.warnings,

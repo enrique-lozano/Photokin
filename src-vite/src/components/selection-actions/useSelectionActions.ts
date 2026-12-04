@@ -111,7 +111,7 @@ function _rateSelection(value: number, title: string, success: (rated: number) =
     }>(
       {
         kind: ProcessKind.Generic,
-        title: `${title} · ${_photosLabel(selectedImages.length)}`,
+        title,
         progress: 0,
         successMessage: ({ rated }) => success(rated),
         getWarnings: ({ failures }) =>
@@ -191,7 +191,7 @@ function _recognizeFaces(photos: AssetInClient[]): void {
   void trackProcess<FaceRecognizeSummary>(
     {
       kind: ProcessKind.FaceRecognize,
-      title: `Recognizing faces · ${_photosLabel(photos.length)}`,
+      title: 'Face recognition',
       message: 'Comparing detected faces…',
       canStop: true,
       successMessage: (summary) => `Face recognition finished · ${describeRecognizeResult(summary)}`,
@@ -243,7 +243,7 @@ export function useSelectionActions(): SelectionActionsApi {
         );
       },
       rate: (value) =>
-        _rateSelection(value, value === 0 ? 'Clearing rating' : `Rating ${value}★`, (rated) =>
+        _rateSelection(value, 'Rating update', (rated) =>
           value === 0 ? `Cleared rating on ${_photosLabel(rated)}` : `Rated ${_photosLabel(rated)} ${value}★`,
         ),
       toggleFavorite: () => {
@@ -256,7 +256,7 @@ export function useSelectionActions(): SelectionActionsApi {
 
         _rateSelection(
           clearing ? 0 : FAVORITE_RATING,
-          clearing ? 'Removing from favorites' : 'Adding to favorites',
+          'Favorites update',
           (rated) =>
             clearing
               ? `Removed ${_photosLabel(rated)} from favorites`
@@ -291,7 +291,7 @@ export function useSelectionActions(): SelectionActionsApi {
         void trackProcess<FaceDetectSummary>(
           {
             kind: ProcessKind.FaceDetect,
-            title: `Detecting faces · ${_photosLabel(selectedImages.length)}`,
+            title: 'Face detection',
             message: 'Loading photos…',
             canStop: true,
             successMessage: (summary) =>
@@ -332,7 +332,7 @@ export function useSelectionActions(): SelectionActionsApi {
           void trackProcess<{ rotated: number; failures: Map<string, string>; undo?: () => Promise<void> }>(
             {
               kind: ProcessKind.Generic,
-              title: `Rotating ${_photosLabel(selectedImages.length)}`,
+              title: 'Photo rotation',
               progress: 0,
               successMessage: ({ rotated }) =>
                 `Rotated ${rotated} ${rotated === 1 ? 'photo' : 'photos'} ${direction}`,

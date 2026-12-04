@@ -35,12 +35,12 @@ export function useDuplicatesScan(): (options?: RunScanOptions) => Promise<void>
       await trackProcess(
         {
           kind: ProcessKind.Generic,
-          title: 'Scanning for duplicates',
+          title: 'Duplicate scan',
           message: 'Loading library…',
           canStop: true,
           successMessage: (result: Awaited<ReturnType<typeof scanForDuplicates>>) =>
             result.sets.length > 0
-              ? `Found ${result.sets.length.toLocaleString()} duplicate set${result.sets.length === 1 ? '' : 's'}`
+              ? `${result.sets.length.toLocaleString()} duplicate set${result.sets.length === 1 ? '' : 's'} found`
               : 'No duplicates found',
           errorMessage: (error) => `Duplicate scan failed: ${String(error)}`,
           getWarnings: (result) => result.warnings,
