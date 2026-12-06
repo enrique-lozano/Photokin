@@ -52,7 +52,7 @@ export function SetKeepSelector({ setId }: Props) {
             keepAllFrames(setId);
           }}
         >
-          <span>Keep all frames</span>
+          <span>Keep all photos</span>
         </button>
       </PopoverContent>
     </Popover>

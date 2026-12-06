@@ -1,15 +1,12 @@
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { confirm } from '@/components/ui/confirmationDialogStore';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { canComparePhotos } from '@/components/compare/comparisonViewport';
+import { useAppStore } from '@/stores/appState';
 import { LightboxImageContext } from '@/context/LightboxContext';
 import { TRASH_RETENTION_DAYS } from '@/system/trash';
 import { formatBytes } from '@/utils/numberFormatter';
-import { IconBan, IconDotsVertical, IconTrash } from '@tabler/icons-react';
+import { IconBan, IconCircleFilled, IconColumns2, IconTrash } from '@tabler/icons-react';
 import { useContext, useMemo } from 'react';
 import { keptCount, membersToRemove, recoverableBytes, removeCount } from './duplicateSelectors';
 import { DuplicateMember, DuplicateRelationship, RELATIONSHIP_META } from './duplicateTypes';
@@ -63,8 +60,11 @@ export function DuplicateSetView() {
 
   const removeAssets = useDuplicateRemoval();
   const { openLightbox } = useContext(LightboxImageContext);
+  const setComparisonPair = useAppStore((state) => state.setComparisonPair);
 
   const activeSet = useMemo(() => sets.find((set) => set.id === activeSetId) ?? null, [sets, activeSetId]);
+
+  const memberAssets = useMemo(() => activeSet?.members.map((member) => member.asset) ?? [], [activeSet]);
 
   const orderedIds = useMemo(() => activeSet?.members.map((member) => member.asset.id) ?? [], [activeSet]);
 
@@ -122,15 +122,15 @@ export function DuplicateSetView() {
         <div className="dup-set-header__lead">
           <div className="dup-set-header__titlerow">
             <h3 className="dup-set-header__title text-sm font-semibold">{activeSet.title}</h3>
-            <span className="dup-badge text-muted-foreground">
-              <span className="dup-dot" style={{ background: meta.dotColor }} />
+            <Badge variant="secondary">
+              <IconCircleFilled style={{ color: meta.dotColor }} />
               {meta.label}
-            </span>
+            </Badge>
           </div>
           <p className="dup-set-header__meta text-sm">
-            {activeSet.members.length} frames · keeping {kept} ·{' '}
-            <span className="text-success font-semibold">{formatBytes(freed)} recoverable</span>
-            {shotTime && <> · shot {formatShotTime(shotTime, isBurst)}</>}
+            {activeSet.members.length} {activeSet.members.length === 1 ? 'photo' : 'photos'} · keeping {kept}{' '}
+            · <span className="text-success font-semibold">{formatBytes(freed)} recoverable</span>
+            {shotTime && <> · taken {formatShotTime(shotTime, isBurst)}</>}
           </p>
         </div>
 
@@ -138,30 +138,8 @@ export function DuplicateSetView() {
           <SetKeepSelector setId={activeSet.id} />
           <Button disabled={toRemove === 0} onClick={() => void handleRemoveFromSet()}>
             <IconTrash size={16} />
-            Remove {toRemove}
+            Move {toRemove} to Trash
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon"
-                title="Duplicate set actions"
-                aria-label="Duplicate set actions"
-              >
-                <IconDotsVertical size={16} />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem
-                onSelect={() => {
-                  // Let the menu unmount before the dialog, or pointer-events stay locked.
-                  window.setTimeout(() => void handleNotDuplicates(), 0);
-                }}
-              >
-                Not duplicates
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
       </header>
 
@@ -197,6 +175,31 @@ export function DuplicateSetView() {
               />
             );
           })}
+        </div>
+        <div className="dup-set-dock" role="toolbar" aria-label="Set tools">
+          {canComparePhotos(memberAssets) && (
+            <>
+              <Button
+                variant="ghost"
+                size="xs"
+                className="text-muted-foreground hover:text-foreground"
+                onClick={() => setComparisonPair([memberAssets[0], memberAssets[1]])}
+              >
+                <IconColumns2 size={16} />
+                Compare photos
+              </Button>
+              <span className="dup-set-dock__divider" aria-hidden />
+            </>
+          )}
+          <Button
+            variant="ghost"
+            size="xs"
+            className="text-muted-foreground hover:text-foreground"
+            onClick={() => void handleNotDuplicates()}
+          >
+            <IconBan size={16} />
+            Not duplicates
+          </Button>
         </div>
       </div>
     </div>

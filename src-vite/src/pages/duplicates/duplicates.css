@@ -339,19 +339,6 @@
   @apply text-foreground;
 }
 
-.dup-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  @apply text-xs font-semibold;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  /* Text uses the relationship colour (inline); tint the chip from it. */
-  background: color-mix(in srgb, currentColor 14%, transparent);
-}
-
 .dup-set-header__meta {
   margin: 3px 0 0;
   @apply text-muted-foreground;
@@ -365,18 +352,37 @@
 }
 
 .dup-set-reassure {
-  margin: 0 0 4px;
+  margin: 0 0 8px;
   @apply text-muted-foreground;
 }
 
 .dup-set-content {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
   padding: calc(var(--horizontal-content-padding) / 2) var(--horizontal-content-padding);
 }
 
+/* Quiet secondary tools: muted until hovered, since they are rarely needed. */
+.dup-set-dock {
+  align-self: center;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 4px;
+}
+
+.dup-set-dock__divider {
+  width: 1px;
+  height: 12px;
+  @apply bg-border;
+}
+
 .dup-member-grid {
+  margin-bottom: 20px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
