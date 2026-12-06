@@ -84,7 +84,12 @@ export function filterAndSortSets(
       sorted.sort((a, b) => b.members.length - a.members.length);
       break;
     case 'similarity':
-      sorted.sort((a, b) => setSimilarityPercent(b) - setSimilarityPercent(a));
+      sorted.sort(
+        (a, b) =>
+          setSimilarityPercent(b) - setSimilarityPercent(a) ||
+          Number(b.relationship === DuplicateRelationship.Exact) -
+            Number(a.relationship === DuplicateRelationship.Exact),
+      );
       break;
     case 'newest':
       sorted.sort((a, b) => (b.capturedAt?.getTime() ?? 0) - (a.capturedAt?.getTime() ?? 0));

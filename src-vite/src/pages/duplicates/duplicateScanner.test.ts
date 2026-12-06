@@ -85,6 +85,22 @@ describe('scanForDuplicates', () => {
     );
   });
 
+  it('never reports 100% for a similar photo that is not byte-identical', async () => {
+    // Same perceptual hash, different bytes: visually identical, not an exact copy.
+    const { assets, cache } = _library({ A: BASE, B: BASE });
+
+    const { sets } = await scanForDuplicates(
+      assets,
+      { albumIds: [], includeSubAlbums: true, similarityThreshold: THRESHOLD },
+      undefined,
+      cache,
+    );
+
+    const percents = sets.flatMap((set) => set.members.map((member) => member.matchPercent));
+    expect(percents).toContain(99);
+    expect(percents.filter((percent) => percent === 100)).toHaveLength(1);
+  });
+
   it('never chains a burst past the threshold when merging redundant sets', async () => {
     // Frames a second apart, each 2 bits from the previous one, so the whole
     // run is a burst but its ends are 12 bits apart. The split yields

@@ -795,7 +795,8 @@ function _buildSet(
       if (contentHash && repContent && contentHash === repContent) {
         matchPercent = 100;
       } else if (pHash !== null && repHash !== undefined) {
-        matchPercent = distanceToMatchPercent(hammingDistance(pHash, repHash));
+        // Not byte-identical, so never claim a perfect match.
+        matchPercent = Math.min(99, distanceToMatchPercent(hammingDistance(pHash, repHash)));
       }
     }
 
