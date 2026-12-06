@@ -125,9 +125,10 @@ duplicates when you find them.
 3. In **Edit tags**, tick the tags you want. If only some of the selected photos
    have a tag, its box is half-filled; click it to add the tag to all of them,
    or click again to remove it from all.
-4. To create a new tag, type it in **Add a tag**. Use a slash for nested
-   tags: `Trips/Japan 2024` creates **Japan 2024** inside **Trips**, reusing
-   **Trips** if it already exists.
+4. To find a tag, start typing in the search box; the list narrows as you type.
+   To create a new one, finish typing its name and press <kbd>Enter</kbd> (or
+   click **Create**). Use a slash for nested tags: `Trips/Japan 2024` creates
+   **Japan 2024** inside **Trips**, reusing **Trips** if it already exists.
 
 **Remove all tags** in the selection menu clears every tag from the selected
 photos.

@@ -64,23 +64,6 @@
   text-align: left;
 }
 
-.library-filter-drawer__section-pill {
-  min-width: 0;
-  max-width: 55%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  border-radius: 999px;
-  padding: 2px 9px;
-}
-
-.library-filter-drawer__section-pill {
-  background: hsl(var(--primary) / 0.15);
-  @apply text-primary;
-  @apply text-xs font-semibold;
-  font-variant-numeric: tabular-nums;
-}
-
 /* ── Quick toggles ───────────────────────────────────────────────────────── */
 
 .library-filter-drawer__quick-toggles {

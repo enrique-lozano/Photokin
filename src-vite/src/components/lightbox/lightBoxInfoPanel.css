@@ -139,14 +139,16 @@
 .lightbox-info-content {
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
+  /* Always scroll: with `auto` + `scrollbar-gutter: stable` WebKit reserves the
+     native scrollbar width, not the custom 0.5rem one, so cards changed width
+     when the scrollbar appeared. */
+  overflow-y: scroll;
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
   gap: 10px;
   padding: 12px var(--lightbox-info-lateral-padding) 16px;
-  /* The stable scrollbar gutter supplies the rest of the right inset. */
+  /* The scrollbar track supplies the rest of the right inset. */
   padding-right: calc(var(--lightbox-info-lateral-padding) - var(--scrollbar-size));
 }
 

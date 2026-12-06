@@ -18,7 +18,7 @@ import {
 import { ThumbnailSize } from '@/media/thumbnails/thumbnailOptions.model';
 import { AssetThumbnail } from '@/components/asset-thumbnail/AssetThumbnail';
 import type { BulkOutcome } from '@/system/bulkOutcome';
-import { IconPlus, IconSearch, IconTag, IconTagOff, IconX } from '@tabler/icons-react';
+import { IconPlus, IconSearch, IconTag, IconTagOff } from '@tabler/icons-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Button } from '../ui/button';
 import { Collapse } from '../ui/collapse';
@@ -34,10 +34,18 @@ import {
   DialogTitle,
 } from '../ui/dialog';
 import { Input } from '../ui/input';
+import { Kbd } from '../ui/kbd';
 import { TagCheckboxTree } from './TagCheckboxTree';
 import './editTags.css';
 import { useEditTagsDialog } from './editTagsDialogStore';
-import { buildTagTree, filterTagTree } from './tagTree';
+import {
+  buildTagTree,
+  filterTagTree,
+  isPendingTagId,
+  pendingTagId,
+  pendingTagPath,
+  pendingTagsFor,
+} from './tagTree';
 
 const MAX_THUMBS = 14;
 
@@ -57,8 +65,7 @@ function EditTagsContent({
   const [actions, setActions] = useState<Map<string, boolean>>(new Map());
   const [pendingNewTags, setPendingNewTags] = useState<string[]>([]);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
-  const [filter, setFilter] = useState('');
-  const [addInput, setAddInput] = useState('');
+  const [query, setQuery] = useState('');
   const bulkAction = useBulkActionDialog(onRunningChange, onPhaseChange);
   const isApplying = bulkAction.phase.kind === 'running';
   const editorRef = useInertWhen(isApplying);
@@ -80,29 +87,36 @@ function EditTagsContent({
     };
   }, [assets]);
 
-  const parentById = useMemo(() => new Map((allTags ?? []).map((tag) => [tag.id, tag.parentId])), [allTags]);
+  // Tags typed in but not yet created appear in the tree as stand-ins; the
+  // database is only written to when Apply runs.
+  const treeTags = useMemo(
+    () => [...(allTags ?? []), ...pendingTagsFor(allTags ?? [], pendingNewTags)],
+    [allTags, pendingNewTags],
+  );
   const childrenByParent = useMemo(() => {
     const children = new Map<string, string[]>();
-    for (const tag of allTags ?? []) {
+    for (const tag of treeTags) {
       if (!tag.parentId) continue;
       const siblings = children.get(tag.parentId) ?? [];
       siblings.push(tag.id);
       children.set(tag.parentId, siblings);
     }
     return children;
-  }, [allTags]);
+  }, [treeTags]);
   const idByFullPath = useMemo(
     () => new Map((allTags ?? []).map((tag) => [tag.fullPath, tag.id])),
     [allTags],
   );
 
-  const tree = useMemo(() => buildTagTree(allTags ?? []), [allTags]);
-  const filteredTree = useMemo(() => filterTagTree(tree, filter), [tree, filter]);
-  const forceExpanded = filter.trim().length > 0;
+  const tree = useMemo(() => buildTagTree(treeTags), [treeTags]);
+  const filteredTree = useMemo(() => filterTagTree(tree, query), [tree, query]);
+  const forceExpanded = query.trim().length > 0;
 
   const baseState = (id: string) => tagCheckState(counts?.get(id) ?? 0, total);
-  const ownState = (id: string): TagCheckState =>
-    actions.has(id) ? (actions.get(id) ? 'checked' : 'unchecked') : baseState(id);
+  const ownState = (id: string): TagCheckState => {
+    if (isPendingTagId(id)) return pendingNewTags.includes(pendingTagPath(id)) ? 'checked' : 'unchecked';
+    return actions.has(id) ? (actions.get(id) ? 'checked' : 'unchecked') : baseState(id);
+  };
   const descendantIdsOf = (id: string): string[] => {
     const descendants: string[] = [];
     const pending = [...(childrenByParent.get(id) ?? [])];
@@ -120,7 +134,19 @@ function EditTagsContent({
 
   const toggle = (id: string) => {
     const changes = tagTreeToggleChanges(id, descendantIdsOf(id), getState(id));
-    setActions((prev) => new Map([...prev, ...changes]));
+    const existingChanges = [...changes].filter(([tagId]) => !isPendingTagId(tagId));
+    const newPaths = [...changes].filter(([tagId]) => isPendingTagId(tagId));
+    if (existingChanges.length > 0) setActions((prev) => new Map([...prev, ...existingChanges]));
+    if (newPaths.length > 0) {
+      setPendingNewTags((prev) => {
+        const next = new Set(prev);
+        for (const [tagId, desired] of newPaths) {
+          if (desired) next.add(pendingTagPath(tagId));
+          else next.delete(pendingTagPath(tagId));
+        }
+        return [...next];
+      });
+    }
   };
 
   const toggleExpand = (id: string) => {
@@ -155,31 +181,36 @@ function EditTagsContent({
   const hasPendingChanges = addTagIds.length > 0 || removeTagIds.length > 0 || pendingNewTags.length > 0;
   const canApply = !isApplying && counts !== null && hasPendingChanges;
 
-  function submitAddTag() {
-    const normalized = addInput
-      .split('/')
-      .map((segment) => segment.trim())
-      .filter(Boolean)
-      .join('/');
-    setAddInput('');
+  const normalizedQuery = query
+    .split('/')
+    .map((segment) => segment.trim())
+    .filter(Boolean)
+    .join('/');
+  const canCreate =
+    normalizedQuery.length > 0 &&
+    !idByFullPath.has(normalizedQuery) &&
+    !pendingNewTags.includes(normalizedQuery);
+
+  const createSegments = normalizedQuery.split('/');
+  const createName = createSegments[createSegments.length - 1];
+  const createParent = createSegments.slice(0, -1).join(' › ');
+
+  function submitQuery() {
+    const normalized = normalizedQuery;
+    setQuery('');
     if (!normalized) return;
 
     const existingId = idByFullPath.get(normalized);
-    if (existingId) {
-      setActions((prev) => new Map(prev).set(existingId, true));
-      setExpandedIds((prev) => {
-        const next = new Set(prev);
-        let parent = parentById.get(existingId) ?? null;
-        while (parent) {
-          next.add(parent);
-          parent = parentById.get(parent) ?? null;
-        }
-        return next;
-      });
-      return;
-    }
+    if (existingId) setActions((prev) => new Map(prev).set(existingId, true));
+    else setPendingNewTags((prev) => (prev.includes(normalized) ? prev : [...prev, normalized]));
 
-    setPendingNewTags((prev) => (prev.includes(normalized) ? prev : [...prev, normalized]));
+    // Reveal the tag: open every ancestor, whether it exists yet or not.
+    const segments = normalized.split('/');
+    const ancestorIds = segments
+      .slice(0, -1)
+      .map((_, index) => segments.slice(0, index + 1).join('/'))
+      .map((path) => idByFullPath.get(path) ?? pendingTagId(path));
+    setExpandedIds((prev) => new Set([...prev, ...ancestorIds]));
   }
 
   async function handleApply() {
@@ -269,56 +300,51 @@ function EditTagsContent({
         </div>
 
         <form
-          className="edit-tags-add"
+          className="edit-tags-search"
           onSubmit={(event) => {
             event.preventDefault();
-            submitAddTag();
+            submitQuery();
           }}
         >
-          <Input
-            value={addInput}
-            onChange={(event) => setAddInput(event.target.value)}
-            placeholder="Add a tag (use Parent/Child for a nested one)"
-            aria-label="Add a tag"
-          />
-          <Button type="submit" variant="outline" disabled={!addInput.trim()}>
-            <IconPlus size={16} />
-            Add
-          </Button>
-        </form>
-
-        {pendingNewTags.length > 0 && (
-          <div className="edit-tags-new">
-            {pendingNewTags.map((path) => (
-              <span className="edit-tags-new-chip" key={path}>
-                {path}
-                <button
-                  type="button"
-                  aria-label={`Remove ${path}`}
-                  onClick={() => setPendingNewTags((prev) => prev.filter((item) => item !== path))}
-                >
-                  <IconX size={13} />
-                </button>
-              </span>
-            ))}
-          </div>
-        )}
-
-        <div className="edit-tags-search">
           <IconSearch size={16} className="edit-tags-search-icon" />
           <Input
-            value={filter}
-            onChange={(event) => setFilter(event.target.value)}
-            placeholder="Filter tags"
-            aria-label="Filter tags"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search or create a tag (use Parent/Child for a nested one)"
+            aria-label="Search or create a tag"
+            // Tag names are typed verbatim: no macOS auto-capitalize/correct on blur or click.
+            autoCapitalize="off"
+            autoCorrect="off"
+            autoComplete="off"
+            spellCheck={false}
           />
-        </div>
+        </form>
 
         <div className="edit-tags-tree-scroll">
+          {canCreate && (
+            <button
+              type="button"
+              className={`edit-tags-create${filteredTree.length === 0 ? ' edit-tags-create--large' : ''}`}
+              // Keep focus in the search box so the click never races a blur.
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={submitQuery}
+            >
+              <span className="edit-tags-create-icon">
+                <IconPlus size={16} />
+              </span>
+              <span className="edit-tags-create-text">
+                <span className="edit-tags-create-title">Create “{createName}”</span>
+                <span className="edit-tags-create-sub">
+                  {createParent ? `inside ${createParent}` : 'new tag'}
+                </span>
+              </span>
+              <Kbd aria-hidden>↵</Kbd>
+            </button>
+          )}
           {isLoading ? (
             <p className="edit-tags-empty">Loading tags…</p>
           ) : filteredTree.length === 0 ? (
-            tree.length === 0 ? (
+            canCreate ? null : tree.length === 0 ? (
               <EmptyState
                 size="panel"
                 icon={IconTag}
@@ -330,7 +356,7 @@ function EditTagsContent({
                 size="panel"
                 icon={IconSearch}
                 title="No matching tags"
-                description="Try a different word, or clear the filter."
+                description="Try a different word, or clear the search."
               />
             )
           ) : (

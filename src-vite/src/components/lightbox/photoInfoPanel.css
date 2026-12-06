@@ -33,17 +33,6 @@
   background: hsl(var(--accent));
   @apply text-foreground;
 }
-.info-tab-count {
-  position: absolute;
-  top: 0;
-  right: 2px;
-  min-width: 15px;
-  height: 15px;
-  padding: 0 3px;
-  border-radius: 999px;
-  background: hsl(var(--primary));
-  @apply text-primary-foreground text-xs;
-}
 .lightbox-info-content > * {
   flex-shrink: 0;
 }

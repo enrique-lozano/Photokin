@@ -1,4 +1,5 @@
 import { ExposureField } from '@/common/exposureStops';
+import { Badge } from '@/components/ui/badge';
 import { SearchCondition, SearchQueryType } from '@/common/fileSearchFilters';
 import { FilterCriteria } from '@/common/query/filters/FilterCriteria';
 import { getConditions } from '@/common/searchQueryUtils';
@@ -695,7 +696,7 @@ export function LibraryFilterDrawer({ trigger }: LibraryFilterDrawerProps) {
           <div className="library-filter-drawer__footer-right">
             <div className="library-filter-drawer__matches" aria-live="polite">
               {isCounting || !counts ? (
-                <span className="text-foreground text-sm font-semibold">Counting…</span>
+                <span className="text-foreground text-sm">Counting…</span>
               ) : counts.here !== null ? (
                 <>
                   <span className="text-foreground text-sm font-semibold">
@@ -749,9 +750,9 @@ function FilterSection({
           {title}
         </span>
         {summary && !isOpen && (
-          <span className="library-filter-drawer__section-pill" title={summary}>
-            {summary}
-          </span>
+          <Badge variant="info" className="max-w-[55%] min-w-0" title={summary}>
+            <span className="truncate">{summary}</span>
+          </Badge>
         )}
       </AccordionTrigger>
       <AccordionContent className="library-filter-drawer__section-content">{children}</AccordionContent>

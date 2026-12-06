@@ -1,4 +1,5 @@
 import { TreeColorDot } from '@/components/tree/TreeColorDot';
+import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { TagCheckState } from '@/media/metadata/tags/tagAssignments';
 import { IconChevronRight } from '@tabler/icons-react';
@@ -81,6 +82,11 @@ function TagTreeRow({
           <TriStateCheckbox state={state} onChange={() => onToggle(node.id)} ariaLabel={node.name} />
           {depth === 0 && <TreeColorDot seed={node.rootId} color={node.color} />}
           <span className="edit-tags-row-name">{node.name}</span>
+          {node.isNew && (
+            <Badge variant="info" className="shrink-0">
+              New
+            </Badge>
+          )}
         </label>
       </div>
 

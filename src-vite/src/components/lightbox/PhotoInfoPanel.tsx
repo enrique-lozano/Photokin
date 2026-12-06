@@ -151,7 +151,7 @@ function LightboxInfoPanelComponent({ img, isActive, onClose, onFaceHover }: Lig
             <tab.icon size={16} />
             {segment === tab.id && <span>{tab.label}</span>}
             {tab.id === 'tags' && segment !== 'tags' && !!tags?.length && (
-              <span className="info-tab-count">{tags.length}</span>
+              <Badge className="absolute top-0 right-[2px]">{tags.length}</Badge>
             )}
             {tab.id === 'metadata' && segment === 'metadata' && metadataCount > 0 && (
               <Badge variant="secondary">{metadataCount}</Badge>

@@ -30,47 +30,7 @@
   padding-right: 0.125rem;
 }
 
-/* ── Add keyword row ───────────────────────────────────────────────────── */
-.edit-tags-add {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.edit-tags-add > :first-child {
-  flex: 1;
-  min-width: 0;
-}
-
-/* ── Pending new-tag chips ─────────────────────────────────────────────── */
-.edit-tags-new {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-}
-
-.edit-tags-new-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  border-radius: 999px;
-  border: 1px dashed hsl(var(--primary));
-  background: hsl(var(--primary) / 0.08);
-  @apply text-foreground text-xs;
-  padding: 0.125rem 0.5rem;
-}
-
-.edit-tags-new-chip button {
-  display: inline-flex;
-  align-items: center;
-  @apply text-muted-foreground;
-  border-radius: 999px;
-}
-
-.edit-tags-new-chip button:hover {
-  @apply text-foreground;
-}
-
-/* ── Filter ────────────────────────────────────────────────────────────── */
+/* ── Search / create ───────────────────────────────────────────────────────────── */
 .edit-tags-search {
   position: relative;
 }
@@ -87,6 +47,89 @@
 .edit-tags-search .flex,
 .edit-tags-search input {
   padding-left: 2.25rem;
+}
+
+/* ── Create row ────────────────────────────────────────────────────────── */
+/* Compact one-liner while there are other rows; a larger card when it is the only thing to act on. */
+.edit-tags-create {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.375rem;
+  text-align: left;
+  @apply text-sm;
+}
+
+.edit-tags-create:hover,
+.edit-tags-create:focus-visible {
+  background: hsl(var(--primary) / 0.1);
+}
+
+.edit-tags-create-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  margin: 0 0.125rem;
+  color: hsl(var(--primary));
+}
+
+.edit-tags-create-text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.edit-tags-create-title {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: hsl(var(--primary));
+}
+
+.edit-tags-create-sub {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  @apply text-xs text-muted-foreground;
+}
+
+.edit-tags-create--large {
+  gap: 0.75rem;
+  border: 1px dashed hsl(var(--primary) / 0.6);
+  border-radius: 0.5rem;
+  background: hsl(var(--primary) / 0.06);
+  padding: 0.75rem;
+}
+
+.edit-tags-create--large:hover,
+.edit-tags-create--large:focus-visible {
+  background: hsl(var(--primary) / 0.12);
+}
+
+.edit-tags-create--large .edit-tags-create-icon {
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  border-radius: 999px;
+  background: hsl(var(--primary) / 0.15);
+}
+
+.edit-tags-create--large .edit-tags-create-text {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.edit-tags-create--large .edit-tags-create-title {
+  @apply font-medium text-foreground;
 }
 
 /* ── Tree ──────────────────────────────────────────────────────────────── */

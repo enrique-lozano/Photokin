@@ -162,8 +162,8 @@
   visibility: hidden;
 }
 .editor-panel {
-  overflow-y: auto;
-  scrollbar-gutter: stable;
+  /* Always scroll so fields keep the same width whether or not content overflows. */
+  overflow-y: scroll;
   min-height: 0;
   padding: 12px 16px 16px 4px;
 }
