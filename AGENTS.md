@@ -234,6 +234,8 @@ Before completing any task:
 
 ## Git
 
+- Work branches start from `develop` and PRs target it; `main` only receives
+  merges from `develop` (see `docs/GIT_BRANCHES_WORKFLOW.md`).
 - Do not create commits unless explicitly asked.
 - When asked to commit AI-generated work, add the trailer
   `Includes-AI-Code: true`.

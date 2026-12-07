@@ -6,18 +6,17 @@ preserve existing behavior unless the change intentionally updates it.
 
 ## Contributor workflow
 
-1. Fork/clone the repository and create a focused working branch from the
-   current development base. Check the repository's current default branch and
-   maintainer guidance; do not assume a separate `develop` branch.
+1. Fork/clone the repository and create a focused working branch from
+   `develop` (see the [branches workflow](GIT_BRANCHES_WORKFLOW.md)).
 2. Run the app with a separate test library before making changes.
 3. Implement the smallest complete solution, reusing existing helpers and UI.
 4. Add regression tests for nontrivial behavior and update related docs.
-5. Run the [relevant checks](TESTING.md), then open a PR explaining the change,
-   exact validation commands/results, and any remaining gaps.
+5. Run the [relevant checks](TESTING.md), then open a PR against `develop`
+   explaining the change, exact validation commands/results, and any remaining
+   gaps. Tick every item of the PR checklist.
 
-No additional branch protection or Conventional Commits policy is established
-by this guide. Follow repository requirements when submitting. AI-generated
-commits must include an `Includes-AI-Code: true` trailer.
+Commits and PR titles follow the [commit message convention](COMMIT_MSG.md).
+AI-generated commits must include an `Includes-AI-Code: true` trailer.
 
 Contributions are subject to the [CLA](../CLA.md). Never commit credentials,
 personal libraries, or private photo metadata.

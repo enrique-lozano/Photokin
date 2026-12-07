@@ -54,6 +54,10 @@ Start with the [developer guide](docs/CODE_CONTRIBUTING.md) and
 [local setup instructions](docs/RUN_THE_CODE_LOCALLY.md). Small, focused fixes can
 be submitted directly; discuss larger behavioral changes first.
 
+Branch from `develop` and open your PR against it. See the
+[branches workflow](docs/GIT_BRANCHES_WORKFLOW.md) and the
+[commit message convention](docs/COMMIT_MSG.md).
+
 Before opening a PR, run the checks appropriate to your change in the
 [testing guide](docs/TESTING.md), explain what changed, and report exact commands
 and results. Mention anything you could not verify.
