@@ -90,8 +90,30 @@ onMounted(async () => {
     <ul class="platforms">
       <li v-for="os in platformOrder" :key="os">
         <a :href="urlFor(os)">
-          <strong>{{ PLATFORMS[os].label }}</strong>
-          <span>{{ PLATFORMS[os].detail }}</span>
+          <svg
+            class="os-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <template v-if="os === 'windows'">
+              <path d="M17.8 20l-12 -1.5c-1 -.1 -1.8 -.9 -1.8 -1.9v-9.2c0 -1 .8 -1.8 1.8 -1.9l12 -1.5c1.2 -.1 2.2 .8 2.2 1.9v12.1c0 1.2 -1.1 2.1 -2.2 1.9l0 .1" />
+              <path d="M12 5l0 14" />
+              <path d="M4 12l16 0" />
+            </template>
+            <template v-else>
+              <path d="M8.286 7.008c-3.216 0 -4.286 3.23 -4.286 5.92c0 3.229 2.143 8.072 4.286 8.072c1.165 -.05 1.799 -.538 3.214 -.538c1.406 0 1.607 .538 3.214 .538s4.286 -3.229 4.286 -5.381c-.03 -.011 -2.649 -.434 -2.679 -3.23c-.02 -2.335 2.589 -3.179 2.679 -3.228c-1.096 -1.606 -3.162 -2.113 -3.75 -2.153c-1.535 -.12 -3.032 1.077 -3.75 1.077c-.729 0 -2.036 -1.077 -3.214 -1.077" />
+              <path d="M12 4a2 2 0 0 0 2 -2a2 2 0 0 0 -2 2" />
+            </template>
+          </svg>
+          <span class="os-text">
+            <strong>{{ PLATFORMS[os].label }}</strong>
+            <span>{{ PLATFORMS[os].detail }}</span>
+          </span>
         </a>
       </li>
     </ul>
@@ -169,8 +191,8 @@ h2 {
 
 .platforms a {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: 14px;
   padding: 14px 18px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
@@ -183,7 +205,20 @@ h2 {
   border-color: var(--vp-c-brand-1);
 }
 
-.platforms span {
+.os-icon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  color: var(--vp-c-text-2);
+}
+
+.os-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.os-text span {
   font-size: 14px;
   color: var(--vp-c-text-2);
 }

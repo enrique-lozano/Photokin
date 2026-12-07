@@ -1,0 +1,25 @@
+# Groups the PRs listed in GitHub's generated release notes by label.
+# A PR lands in the first category that matches; the rest go to "Other changes".
+changelog:
+  exclude:
+    labels:
+      - 'type: docs'
+      - 'type: ci'
+      - 'type: build'
+      - 'type: refactor'
+      - dependencies
+    authors:
+      - dependabot
+  categories:
+    - title: New
+      labels:
+        - 'type: enhancement'
+    - title: Fixed
+      labels:
+        - 'type: bug'
+    - title: Faster
+      labels:
+        - 'type: performance'
+    - title: Other changes
+      labels:
+        - '*'
