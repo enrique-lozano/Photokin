@@ -20,7 +20,10 @@ import { mapParsedExiftoolToAssetMetadata } from './exiftool-pipeline';
  */
 const runExiftool = useExiftoolTestSession();
 
-const DEMO_JPG_DIR = path.resolve(fileURLToPath(import.meta.url), '../../../../../../../demo/exif-samples/jpg');
+const DEMO_JPG_DIR = path.resolve(
+  fileURLToPath(import.meta.url),
+  '../../../../../../../demo/exif-samples/jpg',
+);
 
 const demoImagesAvailable = existsSync(path.join(DEMO_JPG_DIR, 'Canon_40D.jpg'));
 

@@ -179,7 +179,7 @@ describe('Places sidebar map', () => {
     renderToStaticMarkup(<PlacesPage />);
     expect(mocks.setState).not.toHaveBeenCalled();
     const bounds = { south: 40, north: 42, west: 1, east: 3 };
-    vi.mocked(PhotoMap).mock.calls[0][0].onSelectArea(bounds);
+    vi.mocked(PhotoMap).mock.calls[0][0].onSelectArea?.(bounds);
     expect(mocks.setState.mock.calls).toEqual([[bounds], [null]]);
   });
 

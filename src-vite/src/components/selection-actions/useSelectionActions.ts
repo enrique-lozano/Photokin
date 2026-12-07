@@ -254,13 +254,10 @@ export function useSelectionActions(): SelectionActionsApi {
           selectedImages.length > 0 &&
           selectedImages.every((image) => isFavoriteRating(image.metadata.rating));
 
-        _rateSelection(
-          clearing ? 0 : FAVORITE_RATING,
-          'Favorites update',
-          (rated) =>
-            clearing
-              ? `Removed ${_photosLabel(rated)} from favorites`
-              : `Added ${_photosLabel(rated)} to favorites`,
+        _rateSelection(clearing ? 0 : FAVORITE_RATING, 'Favorites update', (rated) =>
+          clearing
+            ? `Removed ${_photosLabel(rated)} from favorites`
+            : `Added ${_photosLabel(rated)} to favorites`,
         );
       },
       editDate: () => {

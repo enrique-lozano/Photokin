@@ -206,9 +206,7 @@ export function SuggestedFaces() {
     <SecondaryTitleAndScrollableContent
       cover={<HeroIcon icon={<IconSparkles size={28} />} />}
       title="Suggestions"
-      subtitle={
-        loading ? 'Loading suggestions…' : 'These faces may belong to people you have already named.'
-      }
+      subtitle={loading ? 'Loading suggestions…' : 'These faces may belong to people you have already named.'}
       actions={
         !loading &&
         totalFaces > 0 && (

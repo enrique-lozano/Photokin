@@ -118,22 +118,19 @@ async function _queueIndexWork<T>(reporter: ProcessReporter, work: () => Promise
 }
 
 async function _indexPendingAssetsInQueuedBatches(reporter: ProcessReporter): Promise<number> {
-  const { ids, modelId } = await _queueIndexWork(
-    reporter,
-    async () => {
-      reporter.throwIfStopped();
-      const modelId = useSmartSearchSettingsStore.getState().activeModel;
-      if (!(await isModelDownloaded(modelId))) return { ids: [], modelId };
-      const rebuild = indexingRebuild;
-      indexingRebuild = false;
-      if (rebuild || (await AppDataService.get(AppDataKey.SmartSearchModel)) !== modelId) {
-        await clearAssetEmbeddings();
-        await AppDataService.set(AppDataKey.SmartSearchModel, modelId);
-      }
-      const ids = await _unindexedAssetIds();
-      return { ids, modelId };
-    },
-  );
+  const { ids, modelId } = await _queueIndexWork(reporter, async () => {
+    reporter.throwIfStopped();
+    const modelId = useSmartSearchSettingsStore.getState().activeModel;
+    if (!(await isModelDownloaded(modelId))) return { ids: [], modelId };
+    const rebuild = indexingRebuild;
+    indexingRebuild = false;
+    if (rebuild || (await AppDataService.get(AppDataKey.SmartSearchModel)) !== modelId) {
+      await clearAssetEmbeddings();
+      await AppDataService.set(AppDataKey.SmartSearchModel, modelId);
+    }
+    const ids = await _unindexedAssetIds();
+    return { ids, modelId };
+  });
   const total = ids.length;
   if (total === 0) return 0;
 
@@ -146,39 +143,36 @@ async function _indexPendingAssetsInQueuedBatches(reporter: ProcessReporter): Pr
       reporter.throwIfStopped();
       const alreadyConsidered = considered;
 
-      await _queueIndexWork(
-        reporter,
-        async () => {
-          reporter.throwIfStopped();
-          const assets = await AssetsService.getFiles({ assetIds: batchIds });
-          await _indexAssets(assets, session, (done, batchTotal, phase) => {
-            const phaseWork = phase === 'preparing' ? done / 2 : batchTotal / 2 + done / 2;
-            const progress = (alreadyConsidered + phaseWork) / Math.max(1, total);
-            const overall = Math.min(total, Math.floor(alreadyConsidered + phaseWork));
-            const action = phase === 'preparing' ? 'Preparing images for search' : 'Indexing for search';
-            reporter.update({
-              message: `${action} · ${overall}/${total}`,
-              progress,
-              progressCurrent: overall,
-              progressTotal: total,
-              progressUnit: 'photos',
-            });
-          });
-          reporter.throwIfStopped();
-
-          // Assets without a thumbnail are skipped by `_indexAssets` but still count
-          // as considered, so the bar reaches the end of a partially indexable batch.
-          considered = alreadyConsidered + batchIds.length;
-          const { progress } = overallProgress(considered, 0, total);
+      await _queueIndexWork(reporter, async () => {
+        reporter.throwIfStopped();
+        const assets = await AssetsService.getFiles({ assetIds: batchIds });
+        await _indexAssets(assets, session, (done, batchTotal, phase) => {
+          const phaseWork = phase === 'preparing' ? done / 2 : batchTotal / 2 + done / 2;
+          const progress = (alreadyConsidered + phaseWork) / Math.max(1, total);
+          const overall = Math.min(total, Math.floor(alreadyConsidered + phaseWork));
+          const action = phase === 'preparing' ? 'Preparing images for search' : 'Indexing for search';
           reporter.update({
-            message: `Indexing for search · ${considered}/${total}`,
+            message: `${action} · ${overall}/${total}`,
             progress,
-            progressCurrent: considered,
+            progressCurrent: overall,
             progressTotal: total,
             progressUnit: 'photos',
           });
-        },
-      );
+        });
+        reporter.throwIfStopped();
+
+        // Assets without a thumbnail are skipped by `_indexAssets` but still count
+        // as considered, so the bar reaches the end of a partially indexable batch.
+        considered = alreadyConsidered + batchIds.length;
+        const { progress } = overallProgress(considered, 0, total);
+        reporter.update({
+          message: `Indexing for search · ${considered}/${total}`,
+          progress,
+          progressCurrent: considered,
+          progressTotal: total,
+          progressUnit: 'photos',
+        });
+      });
     }
   } finally {
     await session.shutdown();
