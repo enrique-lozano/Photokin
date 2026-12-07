@@ -1,10 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import {
-  DEFAULT_FACE_RECOGNITION_OPTIONS,
-  detectFaces,
-  recognizeFaces,
-} from '@/media/faces/faceRecognition';
+import { DEFAULT_FACE_RECOGNITION_OPTIONS, detectFaces, recognizeFaces } from '@/media/faces/faceRecognition';
 import { useProcessStore } from '@/stores/processStore';
 import { stopProcess } from '@/system/processCancellation';
 import { toast } from '@/components/ui/toast';
@@ -53,7 +49,9 @@ describe('face scan cancellation', () => {
     vi.mocked(recognizeFaces).mockReset();
     useProcessStore.setState({ processes: [] });
     vi.mocked(detectFaces).mockResolvedValue({
-      scannedPhotos: 600, detectedFaces: 0, warnings: [],
+      scannedPhotos: 600,
+      detectedFaces: 0,
+      warnings: [],
     });
     vi.mocked(recognizeFaces).mockResolvedValue({
       checkedFaces: 100,
@@ -103,16 +101,19 @@ describe('face scan cancellation', () => {
     },
   );
 
-  it.each(['findFaces', 'recognizeFaces'] as const)('still propagates real failures in %s', async (action) => {
-    const error = new Error('Sidecar failed');
-    vi.mocked(recognizeFaces).mockRejectedValue(error);
+  it.each(['findFaces', 'recognizeFaces'] as const)(
+    'still propagates real failures in %s',
+    async (action) => {
+      const error = new Error('Sidecar failed');
+      vi.mocked(recognizeFaces).mockRejectedValue(error);
 
-    await expect(actions()[action](DEFAULT_FACE_RECOGNITION_OPTIONS)).rejects.toBe(error);
+      await expect(actions()[action](DEFAULT_FACE_RECOGNITION_OPTIONS)).rejects.toBe(error);
 
-    expect(useProcessStore.getState().processes[0].status).toBe('error');
-    expect(toast.error).toHaveBeenCalled();
-    expect(rates.recordMatchRun).not.toHaveBeenCalled();
-  });
+      expect(useProcessStore.getState().processes[0].status).toBe('error');
+      expect(toast.error).toHaveBeenCalled();
+      expect(rates.recordMatchRun).not.toHaveBeenCalled();
+    },
+  );
 
   it.each(['findFaces', 'recognizeFaces'] as const)('keeps successful %s measurements', async (action) => {
     await expect(actions()[action](DEFAULT_FACE_RECOGNITION_OPTIONS)).resolves.toBeUndefined();

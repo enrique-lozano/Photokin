@@ -219,7 +219,10 @@ export async function getFileCountByYear(params: ScopeParams) {
  * Counts assets by month of year (1–12) or weekday (0 = Sunday), matching the
  * `month:` / `weekday:` filters. Assets without a date are skipped.
  */
-export async function getFileCountByDatePart(params: { searchQuery?: SearchQuery; part: 'month' | 'weekday' }) {
+export async function getFileCountByDatePart(params: {
+  searchQuery?: SearchQuery;
+  part: 'month' | 'weekday';
+}) {
   const format = params.part === 'month' ? '%m' : '%w';
 
   return selectFromDB(
@@ -328,8 +331,11 @@ export async function getFileCountByPlace(params: { searchQuery?: SearchQuery })
  * Places map. Lightweight on purpose: the map clusters thousands of these and
  * only loads full assets for the few clusters it shows.
  */
-export async function getGeoPoints(params: { searchQuery?: SearchQuery; assetIds?: string[]; limit?: number },
-) {
+export async function getGeoPoints(params: {
+  searchQuery?: SearchQuery;
+  assetIds?: string[];
+  limit?: number;
+}) {
   return selectFromDB(
     kyselyDB
       .selectFrom(scopedAssetsSubquery(params.searchQuery, params.assetIds))

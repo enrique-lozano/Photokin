@@ -104,12 +104,14 @@ export async function trackProcess<T>(
           Object.hasOwn(patch, 'progress') &&
           !Object.hasOwn(patch, 'progressCurrent') &&
           !Object.hasOwn(patch, 'progressTotal');
-        useProcessStore.getState().updateProcess(
-          id,
-          progressWasUpdated
-            ? { ...patch, progressCurrent: undefined, progressTotal: undefined, progressUnit: undefined }
-            : patch,
-        );
+        useProcessStore
+          .getState()
+          .updateProcess(
+            id,
+            progressWasUpdated
+              ? { ...patch, progressCurrent: undefined, progressTotal: undefined, progressUnit: undefined }
+              : patch,
+          );
       }
     },
     setProgress: (current, total, unit = 'items') => {
@@ -158,7 +160,8 @@ export async function trackProcess<T>(
 
     useProcessStore.getState().finishProcess(id, {
       status: 'success',
-      message: successMessage || (config.successMessage === false ? 'Completed' : `${config.title} completed`),
+      message:
+        successMessage || (config.successMessage === false ? 'Completed' : `${config.title} completed`),
       warnings: warnings && warnings.length > 0 ? warnings : undefined,
       successAction,
     });

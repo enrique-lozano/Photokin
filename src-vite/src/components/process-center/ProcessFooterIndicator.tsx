@@ -22,12 +22,9 @@ import { dismissProcessResultToast } from './processToasts';
 import './processCenter.css';
 
 function sortProcesses(processes: AppProcess[]): AppProcess[] {
-  const rank = (process: AppProcess) =>
-    process.status !== 'running' ? 2 : process.paused ? 1 : 0;
+  const rank = (process: AppProcess) => (process.status !== 'running' ? 2 : process.paused ? 1 : 0);
   return [...processes].sort(
-    (a, b) =>
-      rank(a) - rank(b) ||
-      (rank(a) === 2 ? b.updatedAt - a.updatedAt : a.startedAt - b.startedAt),
+    (a, b) => rank(a) - rank(b) || (rank(a) === 2 ? b.updatedAt - a.updatedAt : a.startedAt - b.startedAt),
   );
 }
 
@@ -62,11 +59,10 @@ function ProcessProgress({ process }: { process: AppProcess }) {
       aria-valuetext={progressText(process) ?? 'In progress'}
     >
       <span
-        className={clsx(
-          'process-progress__fill',
-          !determinate && 'process-progress__fill--indeterminate',
-        )}
-        style={determinate ? { width: `${Math.min(100, Math.max(0, (process.progress ?? 0) * 100))}%` } : undefined}
+        className={clsx('process-progress__fill', !determinate && 'process-progress__fill--indeterminate')}
+        style={
+          determinate ? { width: `${Math.min(100, Math.max(0, (process.progress ?? 0) * 100))}%` } : undefined
+        }
       />
     </span>
   );
@@ -100,7 +96,7 @@ function ProcessRow({ process, onShowWarnings }: { process: AppProcess; onShowWa
             : process.paused
               ? IconPlayerPause
               : KindIcon;
-  const detail = process.status === 'error' ? process.error ?? process.message : process.message;
+  const detail = process.status === 'error' ? (process.error ?? process.message) : process.message;
   const finishedAgo = running ? null : _shortTimeAgo(finishedAt);
   const stateLabel = hasWarnings
     ? 'Completed with warnings'
@@ -126,7 +122,9 @@ function ProcessRow({ process, onShowWarnings }: { process: AppProcess; onShowWa
       />
       <div className="process-task__body">
         <div className="process-task__heading">
-          <span className="process-task__title" title={process.title}>{process.title}</span>
+          <span className="process-task__title" title={process.title}>
+            {process.title}
+          </span>
           {running ? (
             <div className="process-task__actions">
               {process.canPause && (
@@ -193,12 +191,7 @@ function ProcessRow({ process, onShowWarnings }: { process: AppProcess; onShowWa
         )}
 
         {!running && process.warnings && process.warnings.length > 0 && (
-          <Button
-            type="button"
-            variant="link"
-            className="h-auto p-0 text-xs"
-            onClick={onShowWarnings}
-          >
+          <Button type="button" variant="link" className="h-auto p-0 text-xs" onClick={onShowWarnings}>
             View {process.warnings.length} skipped item{process.warnings.length === 1 ? '' : 's'}
           </Button>
         )}
@@ -218,7 +211,12 @@ function ProcessRow({ process, onShowWarnings }: { process: AppProcess; onShowWa
 }
 
 export function ProcessFooterIndicator({
-  renderIndicators = (process, notification) => <>{process}{notification}</>,
+  renderIndicators = (process, notification) => (
+    <>
+      {process}
+      {notification}
+    </>
+  ),
 }: {
   renderIndicators?: (process: ReactNode, notification: ReactNode) => ReactNode;
 }) {
@@ -233,62 +231,61 @@ export function ProcessFooterIndicator({
       ? IconPlayerPause
       : getProcessKindMeta(primary.kind).icon
     : IconBell;
-  const label = primary
-    ? primary.paused
-      ? `Paused · ${primary.title}`
-      : primary.title
-    : null;
+  const label = primary ? (primary.paused ? `Paused · ${primary.title}` : primary.title) : null;
   const count = primary ? progressText(primary) : null;
   const rows = sortProcesses(processes);
   const additionalTasks = Math.max(0, active.length - 1);
   const hasError = processes.some((process) => process.status === 'error');
   const finished = processes.filter((process) => process.status !== 'running');
 
-  const processIndicator = primary && !open ? (
-    <>
-      <VerticalDivider className="h-3.5" />
-      <button
-        type="button"
-        className={clsx('process-footer-indicator', primary.paused && 'process-footer-indicator--paused')}
-        aria-label={`Current task: ${label}${count ? `, ${count}` : ''}`}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-controls={contentId}
-        onClick={() => setOpen(true)}
-        title="Show background tasks"
-      >
-        <StatusIcon size={15} className={clsx(!primary.paused && 'process-row-spinner')} aria-hidden="true" />
-        <span className="process-footer-indicator-label">{label}</span>
-        {count && <span className="process-footer-indicator-count">{count}</span>}
-        {primary.progress !== null && <ProcessProgress process={primary} />}
-        {additionalTasks > 0 && <span className="process-footer-indicator-extra">+{additionalTasks}</span>}
-      </button>
-    </>
-  ) : null;
-  const notificationIndicator = (
-    <PopoverTrigger asChild>
+  const processIndicator =
+    primary && !open ? (
+      <>
+        <VerticalDivider className="h-3.5" />
         <button
           type="button"
-          className={clsx(
-            'process-footer-indicator',
-            'process-footer-indicator--idle',
-            hasError && 'process-footer-indicator--error',
-          )}
-          aria-label={
-            hasError
-                ? 'Background tasks: recent failures'
-                : finished.length > 0
-                  ? `Background tasks: ${finished.length} recent notifications`
-                  : 'Background tasks'
-          }
+          className={clsx('process-footer-indicator', primary.paused && 'process-footer-indicator--paused')}
+          aria-label={`Current task: ${label}${count ? `, ${count}` : ''}`}
+          aria-haspopup="dialog"
           aria-expanded={open}
-          title="Background tasks"
+          aria-controls={contentId}
+          onClick={() => setOpen(true)}
+          title="Show background tasks"
         >
-          <IconBell size={15} aria-hidden="true" />
-          {processes.length > 0 && (
-            <span className="process-footer-indicator-dot" aria-hidden="true" />
-          )}
+          <StatusIcon
+            size={15}
+            className={clsx(!primary.paused && 'process-row-spinner')}
+            aria-hidden="true"
+          />
+          <span className="process-footer-indicator-label">{label}</span>
+          {count && <span className="process-footer-indicator-count">{count}</span>}
+          {primary.progress !== null && <ProcessProgress process={primary} />}
+          {additionalTasks > 0 && <span className="process-footer-indicator-extra">+{additionalTasks}</span>}
         </button>
+      </>
+    ) : null;
+  const notificationIndicator = (
+    <PopoverTrigger asChild>
+      <button
+        type="button"
+        className={clsx(
+          'process-footer-indicator',
+          'process-footer-indicator--idle',
+          hasError && 'process-footer-indicator--error',
+        )}
+        aria-label={
+          hasError
+            ? 'Background tasks: recent failures'
+            : finished.length > 0
+              ? `Background tasks: ${finished.length} recent notifications`
+              : 'Background tasks'
+        }
+        aria-expanded={open}
+        title="Background tasks"
+      >
+        <IconBell size={15} aria-hidden="true" />
+        {processes.length > 0 && <span className="process-footer-indicator-dot" aria-hidden="true" />}
+      </button>
     </PopoverTrigger>
   );
 
@@ -307,17 +304,17 @@ export function ProcessFooterIndicator({
           <h2 className="process-center-popover__title">Background tasks</h2>
           <div className="process-task__actions">
             {finished.length > 0 && (
-            <Button
-              type="button"
-              size="xs"
-              variant="ghost"
-              onClick={() => {
-                finished.forEach((process) => dismissProcessResultToast(process.id));
-                useProcessStore.getState().clearFinishedProcesses();
-              }}
-            >
-              Clear finished
-            </Button>
+              <Button
+                type="button"
+                size="xs"
+                variant="ghost"
+                onClick={() => {
+                  finished.forEach((process) => dismissProcessResultToast(process.id));
+                  useProcessStore.getState().clearFinishedProcesses();
+                }}
+              >
+                Clear finished
+              </Button>
             )}
             <Button
               type="button"

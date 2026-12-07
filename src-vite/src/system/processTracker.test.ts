@@ -164,15 +164,12 @@ describe('trackProcess lifecycle', () => {
   });
 
   it('keeps progress updates out of toasts and dismisses the start notice on completion', async () => {
-    await trackProcess(
-      { kind: ProcessKind.Generic, title: 'Scanning' },
-      async (reporter) => {
-        reporter.setProgress(1, 4);
-        reporter.setProgress(2, 4);
-        expect(toast.info).toHaveBeenCalledTimes(1);
-        expect(toast.success).not.toHaveBeenCalled();
-      },
-    );
+    await trackProcess({ kind: ProcessKind.Generic, title: 'Scanning' }, async (reporter) => {
+      reporter.setProgress(1, 4);
+      reporter.setProgress(2, 4);
+      expect(toast.info).toHaveBeenCalledTimes(1);
+      expect(toast.success).not.toHaveBeenCalled();
+    });
     const process = useProcessStore.getState().processes[0];
     expect(toast.info).toHaveBeenCalledWith('Scanning', { id: process.id, duration: 4_000, spinner: true });
     expect(toast.dismiss).toHaveBeenCalledWith(process.id);
@@ -234,12 +231,9 @@ describe('trackProcess lifecycle', () => {
   });
 
   it('records count progress with its unit', async () => {
-    await trackProcess(
-      { kind: ProcessKind.Generic, title: 'Scanning' },
-      async (reporter) => {
-        reporter.setProgress(3, 10, 'photos');
-      },
-    );
+    await trackProcess({ kind: ProcessKind.Generic, title: 'Scanning' }, async (reporter) => {
+      reporter.setProgress(3, 10, 'photos');
+    });
 
     expect(useProcessStore.getState().processes[0]).toMatchObject({
       progress: 1,
@@ -280,10 +274,7 @@ describe('trackProcess lifecycle', () => {
 
     store.clearFinishedProcesses();
 
-    expect(useProcessStore.getState().processes.map((process) => process.id)).toEqual([
-      runningId,
-      pausedId,
-    ]);
+    expect(useProcessStore.getState().processes.map((process) => process.id)).toEqual([runningId, pausedId]);
     expect(useProcessStore.getState().processes[1].paused).toBe(true);
   });
 });
