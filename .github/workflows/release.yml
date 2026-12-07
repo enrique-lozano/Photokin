@@ -84,7 +84,7 @@ jobs:
 
           ---
 
-          **Which file?** Windows: \`…_x64-setup.exe\` · Mac (Apple silicon): \`…_aarch64.dmg\`. Other files are for automatic updates."
+          **Which file should I download?** Windows: \`…_x64-setup.exe\` · Mac (Apple silicon): \`…_aarch64.dmg\`. See more info about how to start in [our guide](https://enrique-lozano.github.io/Photokin/guide/getting-started)."
 
           if gh api "repos/$REPO/git/ref/tags/$TAG" --silent 2>/dev/null; then
             echo "::error::$TAG is already released. Bump the version in package.json first."
