@@ -73,6 +73,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          RELEASE_BODY: |
+            **New to Photokin?** Follow the [download and install instructions](https://enrique-lozano.github.io/Photokin/guide/getting-started). They cover the security warning Windows and macOS show the first time you open the app.
         run: |
           TAG="v$(jq -r .version package.json)"
 
@@ -85,10 +87,10 @@ jobs:
           ID=$(gh api "repos/$REPO/releases" --paginate \
             --jq ".[] | select(.draft and .tag_name == \"$TAG\") | .id" | head -n 1)
           if [ -n "$ID" ]; then
-            gh api -X PATCH "repos/$REPO/releases/$ID" -f target_commitish="$GITHUB_SHA" --silent
+            gh api -X PATCH "repos/$REPO/releases/$ID" -f target_commitish="$GITHUB_SHA" -f body="$RELEASE_BODY" --silent
           else
             ID=$(gh api "repos/$REPO/releases" -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" \
-              -f name="Photokin $TAG" -F draft=true --jq .id)
+              -f name="Photokin $TAG" -f body="$RELEASE_BODY" -F draft=true --jq .id)
           fi
 
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"

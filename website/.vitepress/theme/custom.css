@@ -309,3 +309,35 @@
 .vp-doc .tip-ai {
   border-color: var(--pk-amber);
 }
+
+/* Download icon shared by the hero button and the download page. Sized in em, so it scales with the button. */
+.VPHero .actions .VPButton.brand::before,
+.download-page .button::before {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v11'/%3E%3Cpath d='m7.5 9.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
+  --tray: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 16.5v3h15v-3'/%3E%3C/svg%3E");
+  display: inline-block;
+  width: 1.25em;
+  height: 1.25em;
+  margin-right: 0.5em;
+  vertical-align: -0.25em;
+  background: currentColor;
+  content: '';
+  mask-image: var(--arrow), var(--tray);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-position: 0 0, 0 0;
+  animation: download-icon 2.4s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+
+/* The arrow drops in from above into the tray, rests, then repeats. */
+@keyframes download-icon {
+  0% { mask-position: 0 -1.25em, 0 0; }
+  45%, 100% { mask-position: 0 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPHero .actions .VPButton.brand::before,
+  .download-page .button::before {
+    animation: none;
+  }
+}

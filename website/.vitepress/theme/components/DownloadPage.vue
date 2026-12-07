@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { withBase } from 'vitepress';
+import { data as built } from '../../../releases.data';
 
 type Os = 'windows' | 'macos';
 
@@ -19,8 +20,13 @@ const PLATFORMS: Record<Os, { label: string; detail: string; match: RegExp }> = 
 
 const detected = ref<Os | null>(null);
 const unsupported = ref(false);
-const version = ref<string | null>(null);
-const assets = ref<Asset[]>([]);
+const version = ref<string | null>(built.version);
+// Seeded from the build so links are direct before (or without) the live GitHub lookup.
+const assets = ref<Asset[]>(
+  (['windows', 'macos'] as const).flatMap((os) =>
+    built[os] ? [{ name: built[os]!.split('/').pop()!, browser_download_url: built[os]! }] : [],
+  ),
+);
 
 function detectOs(): Os | 'other' {
   const nav = navigator as Navigator & { userAgentData?: { platform?: string } };

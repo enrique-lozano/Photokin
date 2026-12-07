@@ -2,7 +2,8 @@
 
 ## Download
 
-Get the latest version from the
+Get the latest version from the [download page](../download), which picks the
+right file for your computer, or from the
 [releases page](https://github.com/enrique-lozano/Photokin/releases/latest):
 
 | Your computer | Download |

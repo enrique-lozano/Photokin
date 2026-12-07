@@ -14,9 +14,6 @@ hero:
     - theme: alt
       text: Explore the app
       link: '#explore'
-    - theme: alt
-      text: View on GitHub
-      link: https://github.com/enrique-lozano/Photokin
 
 showcaseFeatures:
   - icon: 📁
