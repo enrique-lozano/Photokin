@@ -80,12 +80,11 @@ jobs:
           # label (.github/release.yml). The first release has no previous tag.
           NOTES=$(gh api "repos/$REPO/releases/generate-notes" -f tag_name="$TAG" \
             -f target_commitish="$GITHUB_SHA" --jq .body)
-          SITE="https://enrique-lozano.github.io/Photokin"
           RELEASE_BODY="$NOTES
 
           ---
 
-          **Download:** [Photokin download page]($SITE/download) · Windows: \`…_x64-setup.exe\` · Mac (Apple silicon): \`…_aarch64.dmg\`. Other files are for automatic updates. [Install guide]($SITE/guide/getting-started)"
+          **Which file?** Windows: \`…_x64-setup.exe\` · Mac (Apple silicon): \`…_aarch64.dmg\`. Other files are for automatic updates."
 
           if gh api "repos/$REPO/git/ref/tags/$TAG" --silent 2>/dev/null; then
             echo "::error::$TAG is already released. Bump the version in package.json first."
